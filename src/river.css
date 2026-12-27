@@ -1,0 +1,129 @@
+/* Green-grey ink, warm paper and cinnabar tie the photographs to the illustrated spread. */
+:root{--small:1rem;--reading:1.125rem;--blue:#143e3e;--loopes-primary:#155049;--loopes-primary-rgb:21,80,73}
+header.scrolled .navBar,header.open .navBar{background:#fffcf3fa;color:#143d3c}
+header:is(.scrolled,.open) .logo svg,header:is(.scrolled,.open) nav a.active{color:#9c391f}
+header:is(.scrolled,.open) nav a.active:after{background:#a13b20}
+header:is(.scrolled,.open) .navSearch button,header.scrolled .topTrip,.tools,.bag,footer{background-color:#123b3a}
+@media(min-width:1101px){.utility .wide,#largeType,.topTrip,#shareTrip{font-size:16px}.navSearch input,.navSearch button{font-size:15px}}
+@media(min-width:941px) and (min-height:600px){
+ .hero:after{background:linear-gradient(180deg,#081c2296,transparent 24%,transparent 55%,#061719db),linear-gradient(100deg,#031a2296,transparent 52%),radial-gradient(ellipse 28% 45% at 16% 48%,#06252c44,transparent)}
+ #intro .sceneTitle{bottom:49%;translate:0 50%;left:9%;width:max-content}
+ #intro .sceneTitle h1{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;font-size:clamp(83px,min(9.2vw,16.4vh),165px);line-height:.97;height:2.52em;transform:rotate(-3deg);margin:0 auto 3.1vh 0;padding-right:.28em}
+ .sceneTitle h1 span:nth-child(1){grid-area:1 / 2}.sceneTitle h1 span:nth-child(2){grid-area:2 / 2;translate:-.05em -.12em}
+ .sceneTitle h1 span:nth-child(3){grid-area:1 / 1;translate:-.03em .36em}.sceneTitle h1 span:nth-child(4){grid-area:2 / 1;translate:-.02em .26em}
+ .sceneTitle h1 i{position:absolute;left:5.94em;bottom:-.62em;font-size:.2em;transform:rotate(2deg)}
+ .sceneTitle .filmPlace{position:absolute;left:calc(clamp(83px,min(9.2vw,16.4vh),165px) * 2.33);top:7%;margin:0;writing-mode:vertical-rl;letter-spacing:.19em;gap:10px;font-size:clamp(17px,1.18vw,22px)}
+ .sceneTitle .filmPlace svg{width:31px}.sceneTitle .filmPlace:after{height:54px;width:1px;background:linear-gradient(#ffefd9,transparent)}
+ .sceneTitle .shotLine{margin:0;gap:clamp(8px,1.03vw,18px);padding-top:12px;border-top:1px solid #ffe7b673;line-height:1.5}
+ .sceneTitle .reel{width:44px}#shotVisit{font-size:1.02rem}
+ #intro .explore{font-size:18px;letter-spacing:.08em}
+ #intro .dock{width:clamp(405px,29.6vw,500px)}#global input,#global button{font-size:17px}
+ #intro .hot{margin-block:6px 12px}#intro .hot button{padding-inline:3px}
+}
+@media(min-width:941px) and (max-width:1140px){#intro .dock{width:375px}#intro .hot{gap:2px}#intro .sceneTitle{left:7.6%}#intro .explore{left:44%;font-size:16px}}
+@media(max-width:940px){.hot{font-size:15px}.largeType .hot{font-size:16px}}
+@media(max-width:389px){.hot,.largeType .hot{font-size:14px}}
+@media(max-width:740px) and (min-height:731px){
+ .hero:after{background:linear-gradient(180deg,#051921ab,transparent 30%,transparent 45%,#03212b4d 60%,#011720e3),radial-gradient(ellipse 83% 24% at 11% 61%,#041623a8,transparent)}
+ .filmPlace{font-size:16px}#intro .sceneTitle h1{font-size:min(16vw,85px);margin-bottom:12px}#intro .shotLine{font-size:16px}#shotVisit{font-size:16px}
+}
+/* A fold-out city guide */
+#river{position:relative;isolation:isolate;overflow:hidden;background:#faf2df;color:#153f3e}
+#river:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,#faf0dca8 0%,#fbf4e0eb 26% 72%,#f9f2d969),url(media/ink.png) center bottom/cover no-repeat}
+#river .wide{width:min(1340px,85%);padding:clamp(34px,3.2vw,72px) 0 30px}
+.riverHead,.riverMeta,.riverActions,.riverFoot,.riverCaption,.postBottom,.plateLinks,.visitLinks{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.riverHead{padding-bottom:clamp(16px,1.5vw,30px)}
+#riverTitle,#riverName{font:400 clamp(48px,4.6vw,76px)/1.1 var(--brush);letter-spacing:.035em;margin:0}
+#riverTitle i{display:inline-block;vertical-align:middle;writing-mode:vertical-rl;color:var(--rust);border:2px solid;padding:2px;transform:rotate(4deg);font:.32em/1.08 var(--brush);border-radius:4px;margin-left:12px}
+#riverTabs{display:flex;gap:clamp(12px,2.4vw,50px);align-items:center;font-size:var(--reading);border-bottom:1px solid #94754766}
+#riverTabs button{position:relative;line-height:1.45;min-height:46px;padding:6px 1px}
+#riverTabs button:after{content:'';position:absolute;bottom:-1px;left:0;width:100%;height:3px;background:var(--rust);scale:0 1;transition:scale .27s}
+#riverTabs button[aria-pressed=true]:after,#riverTabs button:hover:after{scale:1}
+#riverTabs button[aria-pressed=true],#riverTabs button:hover{color:var(--rust)}
+.riverSpread{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(325px,1fr);gap:clamp(22px,2.4vw,42px);align-items:center}
+.riverMap{position:relative;width:100%;align-self:center;isolation:isolate;aspect-ratio:1.5;box-shadow:0 10px 26px #74552421;outline:1px solid #a7834b70;outline-offset:4px}
+.riverMap>img,.riverLine,#riverPins{width:100%;height:100%;position:absolute;inset:0}
+.riverMap>img{display:block}.riverLine{pointer-events:none;fill:none;stroke:#fff7cf;stroke-width:8;stroke-linecap:round;opacity:.94;filter:drop-shadow(0 1px 2px #2e281994)}
+#riverPath{stroke:#aa3925;stroke-width:3.8;stroke-dasharray:1;stroke-dashoffset:0}
+#riverPins button{position:absolute;translate:-50% -8px;padding:0 0 4px;display:grid;justify-items:center;gap:8px;isolation:isolate;white-space:nowrap;min-height:48px}
+#riverPins i{position:relative;width:17px;height:17px;border-radius:50%;border:3px solid #fff9d6;background:#15463b;box-shadow:0 0 0 1px #183831,0 2px 6px #082625ad}
+#riverPins i:before{content:'';position:absolute;width:2px;height:13px;background:#fff8de;left:calc(50% - 1px);top:100%;box-shadow:0 1px 3px #072d2a}
+#riverPins span{letter-spacing:.055em;line-height:1.33;color:#fffcdf;background:#153e37;box-shadow:0 3px 8px #0b332f66,inset 0 0 0 1px #f5dca680;outline:2px solid #143d35;border-radius:2px;padding:4px 10px;font:600 1.07rem/1.38 var(--song);transition:translate .23s}
+#riverPins button:is([aria-pressed=true],:hover,:focus-visible) span{background:#9c321c;outline-color:#9c321c;translate:0 -2px}
+#riverPins button[aria-pressed=true] i{background:#a43420;box-shadow:0 0 0 5px #f8db8299,0 0 0 7px #8237208c}
+.riverLeaf{display:flex;flex-direction:column;gap:14px;min-width:0}
+.riverShot{position:relative;overflow:hidden;background:#133534;aspect-ratio:1.88}
+#riverPhoto{height:100%;width:100%;object-fit:cover;display:block}
+#riverPhoto.pottery{object-fit:contain}
+#riverPost{position:absolute;right:10px;bottom:10px;background:#112c2bea;color:white;display:flex;gap:8px;align-items:center;padding:6px 12px;border:1px solid #fff9de8c;border-radius:3px;font-size:1rem}
+#riverPost svg{stroke:currentColor;stroke-width:1.6;fill:none;width:21px;height:20px}
+#riverPost:hover{background:#8a301d}.riverMeta{color:#684625;line-height:1.55}
+#riverName{font-size:clamp(35px,3.06vw,56px);margin:9px 0}#riverHint{font-size:var(--reading);line-height:1.73;color:#263c39;min-height:5.19em;text-wrap:pretty}
+.riverActions{justify-content:flex-start;gap:6px 15px}.riverActions button,.riverCaption button{min-height:42px;border-bottom:1px solid #87755e;font-size:1rem;font-weight:600}
+.riverActions button:hover,#riverCounty:hover,#riverWay button:is(:hover,[aria-current=location]){color:var(--rust)}
+#riverAdd,#riverUse,#postSave{display:inline-flex;align-items:center;justify-content:center;min-height:44px;line-height:1.55;padding:8px 16px;color:white;background:#155147;border:1px solid #155147;border-radius:3px}
+#riverAdd[aria-pressed=true]{color:#164c45;background:#fff9e9a1}#riverUse{background:#993b25;border-color:#993b25;font-size:1.05rem}
+#riverAdd:hover,#postSave:hover,#riverUse:hover{background:#123a37;color:white}
+.riverFoot{margin-top:26px;border-block:1px solid #ad945b87;padding:13px 0 15px}.riverFoot>div{flex:1 1 380px}
+#riverWay{font-size:1.2rem;font-weight:600}#riverWay button{padding:3px 0}#riverNote,.riverCaption{color:#475550;line-height:1.65}
+.riverCaption{margin-top:10px}.riverCaption #riverCounty{border:none;color:#873621}
+.visitLinks{gap:22px}.visitLinks a:first-child{color:#ffebbb}.plateLinks{justify-content:start;gap:6px 20px;margin:10px 0 16px}
+#visitPlate,#makePost{padding:6px 0;margin:0;color:#86331b;font-size:var(--reading);border-bottom:1px solid;font-weight:600}#makePost{color:#165147}
+#results .spotText h3{font:400 clamp(35px,2.85vw,50px)/1.25 var(--brush);letter-spacing:.04em;margin-block:6px 8px}
+#results .region,.spotText small,.routeText p,.routeText summary,.bankLinks,.origin{font-size:1.035rem}
+#results .buttons button{min-height:42px}#results .spot .photo{border-radius:0}.spot .photo:after{border-color:#fffcdd87}
+#dialog.postViewer{width:min(875px,95vw);max-height:94svh;background:#fcf7e8;color:#153c3c;border-radius:4px;padding:16px clamp(14px,2vw,32px) 22px}
+#dialog.postViewer h2{font:400 38px/1.3 var(--brush)}#dialog.postViewer .line{margin-bottom:10px}
+#postView{display:block;width:min(100%,85svh);aspect-ratio:1.5;height:auto;margin:0 auto;background:#eee6ce;box-shadow:0 3px 15px #4e371827}
+.postFields{display:grid;grid-template-columns:1fr 2fr;gap:12px;margin:16px 0 12px}
+.postFields label{display:block;min-width:0}.postFields input,.postFields select{display:block;border:1px solid #a69c83;background:#fffdf6;border-radius:3px;width:100%;font-size:1rem;padding:6px 10px;min-height:44px}
+#postSave[aria-disabled=true]{opacity:.55;pointer-events:none}#postStatus{color:#475550}
+@media(max-width:1150px){#river .wide{width:88%}.riverSpread{grid-template-columns:minmax(0,1.85fr) minmax(312px,1fr)}.riverLeaf{gap:9px}.riverActions{gap:8px 13px}#riverHint{min-height:0}.riverShot{aspect-ratio:2.16}}
+@media(max-width:940px){
+ #river .wide{width:90%}.riverSpread{display:block}.riverLeaf{margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.32fr);gap:12px 24px}.riverShot{grid-row:span 2;aspect-ratio:auto;min-height:210px;height:100%}#riverPhoto{position:absolute;inset:0}
+ .riverHead{gap:7px}#riverTabs{gap:18px;font-size:1rem}.riverCaption{gap:4px}.riverActions{gap:6px 14px}
+}
+@media(max-width:680px){
+ #river .wide{padding-block:28px 19px}#riverTabs{width:100%;justify-content:space-between;gap:4px}#riverTitle{font-size:45px}
+ #riverPins span{font-size:1rem;padding:3px 5px;letter-spacing:0}#riverPins button{gap:4px}#riverPins i{width:14px;height:14px;border-width:2px}
+ .riverLeaf{grid-template-columns:40% 1fr;gap:9px 14px;align-items:center;margin-top:20px}.riverShot{grid-row:1;aspect-ratio:auto;min-height:112px;min-width:0;width:100%;height:100%}
+ #riverCopy{display:contents}.riverMeta{grid-area:1 / 2;align-self:start;gap:3px;display:grid;font-size:1rem}#riverName{grid-area:1 / 2;align-self:end;font-size:clamp(30px,7.8vw,42px);margin:0;letter-spacing:0}#riverHint,.riverActions{grid-column:1 / -1}#riverHint{font-size:1.0625rem}
+ #riverPost{inset:auto 0 0;justify-content:center;gap:5px;padding:5px 0;border:none;height:38px;border-radius:0}#riverPost svg{width:17px}.riverFoot{margin-top:18px}#riverUse{width:100%}.riverActions{justify-content:space-between;gap:5px}#riverAdd{padding:7px 12px}
+ .riverCaption{font-size:1rem}#riverWay{font-size:1.1rem}.postFields{grid-template-columns:1fr;gap:8px}#postSave{width:100%}.postBottom{gap:7px}
+ .plateLinks{margin:2px 0 13px;gap:2px 14px}#visitPlate,#makePost{font-size:1rem}#dialog.postViewer h2{font-size:32px}
+ .largeType #riverTabs{display:grid;grid-template-columns:1fr 1fr}.largeType .riverShot{min-height:146px}
+}
+@media(max-width:360px){#riverTabs{display:grid;grid-template-columns:1fr 1fr}#riverPins span{font-size:15px}#riverName{font-size:28px}.riverShot{min-height:124px}.riverActions button{font-size:16px}#riverAdd{padding-inline:7px}#riverPost svg{display:none}}
+@media(prefers-reduced-motion:reduce){#river *{transition:none!important;animation:none!important}}
+
+/* The two temple names sit on the photographs like inscriptions. */
+#results .templeStop .spotText h3{position:absolute;clip-path:inset(50%);width:max-content;margin:0;pointer-events:none}
+.templeInscription{position:absolute;top:0;left:6%;color:#fff8de;writing-mode:vertical-rl;font:400 clamp(36px,3.25vw,63px)/1.05 var(--brush);letter-spacing:.06em;text-shadow:0 2px 7px #12221a,0 0 22px #00180d;pointer-events:none;padding-top:.45em}
+.templeInscription:after{content:'遂宁';display:inline-block;font:400 .4em/1.1 var(--brush);color:#fff3cf;letter-spacing:.09em;text-shadow:none;background:#a8311d;padding:5px 3px;margin-top:9px;vertical-align:middle;rotate:4deg;outline:1px solid #ffddad9e;outline-offset:-3px}
+.templeStop .photo:before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(104deg,#00271fb3,transparent 37%);pointer-events:none}
+.templeInscription{z-index:1}.templeStop .region{margin-bottom:7px}
+@media(max-width:1100px){.templeInscription{font-size:clamp(30px,3.55vw,38px)}}
+@media(max-width:740px){.templeInscription{font-size:min(8.6vw,36px)}}
+@media(min-width:636px) and (max-width:740px){.templeInscription{font-size:25px}}
+@media(min-width:941px){header.scrolled~main .bag{bottom:30px}header.scrolled~main .tools{gap:1px;background:transparent}header.scrolled~main .tools a{background:#113a37}}
+@media(min-width:941px) and (max-width:1200px){header.scrolled~main .bag{writing-mode:vertical-rl;gap:4px;padding:8px 6px;right:10px}header.scrolled~main .bag svg{display:none}}
+@media(min-width:941px) and (max-height:530px){header.scrolled~main .tools{display:none}}
+@media(max-width:680px){.riverShot{aspect-ratio:auto;min-width:0;width:100%}.riverLeaf{grid-template-columns:minmax(0,40%) minmax(0,1fr)}.riverMeta{line-height:1.4}.largeType #riverName{font-size:28px}.largeType #riverPins span{font-size:16px}}
+@media(prefers-reduced-motion:no-preference){.riverMap.brushed{animation:unfold .85s ease-out both}.templeInscription.brushed{animation:unfold .75s ease-out both}#intro .explore span{animation:invite 3.25s ease-in-out 3}}
+@keyframes unfold{from{clip-path:inset(0 0 90% 0);opacity:.25}to{clip-path:inset(-30px);opacity:1}}
+@keyframes invite{0%,55%,100%{transform:translateY(0)}75%{transform:translateY(5px)}}
+@media(min-width:941px) and (max-width:1140px) and (min-height:560px){
+ #intro .explore{bottom:4%;left:38%;padding:5px 6px}
+ .sceneTitle .filmPlace:after{height:24px}.sceneTitle .filmPlace{font-size:16px;letter-spacing:.1em;gap:6px}
+}
+@media(min-width:941px) and (max-height:690px){.sceneTitle .filmPlace:after{display:none}.sceneTitle .filmPlace{font-size:16px;letter-spacing:.12em}}
+@media(min-width:941px) and (min-height:600px){.sceneTitle h1 i{left:6.17em;bottom:-.84em}.sceneTitle h1 span:nth-child(2){translate:-.05em -.18em}}
+@media(min-width:941px) and (min-height:700px){.sceneTitle .filmPlace:after{height:26px}}
+@media(max-width:350px){.largeType .riverMeta{font-size:16px}.largeType .riverShot{min-height:139px}}
+@media(max-width:680px){
+ .riverShot{grid-row:1 / 3;grid-column:1}.riverMeta{grid-area:1 / 2;align-self:center}#riverName{grid-area:2 / 2;align-self:center;text-wrap:balance}
+ .riverLeaf{row-gap:8px}.riverActions{margin-top:3px}
+}
+@media(max-width:360px){.largeType .riverActions{gap:8px}.largeType #riverPins span{font-size:15px}}
+
+.postFields select,.postFields input{margin-inline:0;min-width:0}

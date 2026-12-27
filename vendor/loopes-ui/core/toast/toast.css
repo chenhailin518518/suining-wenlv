@@ -1,0 +1,98 @@
+/* ====== Toast 消息提示 ====== */
+.loopes-toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: var(--loopes-z-toast);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.loopes-toast {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 20px;
+    border-radius: var(--loopes-radius-lg);
+    box-shadow: var(--loopes-shadow-lg);
+    font-size: var(--loopes-font-size);
+    font-family: var(--loopes-font);
+    line-height: 1.5;
+    min-width: 280px;
+    max-width: 420px;
+    transform: translateX(120%);
+    transition: transform var(--loopes-transition-smooth);
+    border: 1px solid transparent;
+}
+
+.loopes-toast--enter {
+    transform: translateX(0);
+}
+
+.loopes-toast--leave {
+    transform: translateX(120%);
+    opacity: 0;
+}
+
+.loopes-toast__icon {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.loopes-toast__icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.loopes-toast__text {
+    flex: 1;
+    word-break: break-word;
+}
+
+/* Toast types */
+.loopes-toast--success {
+    background: var(--loopes-success-light);
+    border-color: var(--loopes-success-border);
+    color: var(--loopes-success-text);
+}
+
+.loopes-toast--success .loopes-toast__icon svg {
+    fill: var(--loopes-success);
+}
+
+.loopes-toast--error {
+    background: var(--loopes-error-light);
+    border-color: var(--loopes-error-border);
+    color: var(--loopes-error-text);
+}
+
+.loopes-toast--error .loopes-toast__icon svg {
+    fill: var(--loopes-error);
+}
+
+.loopes-toast--warning {
+    background: var(--loopes-warning-light);
+    border-color: var(--loopes-warning-border);
+    color: var(--loopes-warning-text);
+}
+
+.loopes-toast--warning .loopes-toast__icon svg {
+    fill: var(--loopes-warning);
+}
+
+.loopes-toast--info {
+    background: var(--loopes-info-light);
+    border-color: var(--loopes-info-border);
+    color: var(--loopes-info-text);
+}
+
+.loopes-toast--info .loopes-toast__icon svg {
+    fill: var(--loopes-info);
+}

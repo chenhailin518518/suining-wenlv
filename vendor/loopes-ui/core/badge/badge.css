@@ -1,0 +1,47 @@
+/* ====== 徽标/徽章 ====== */
+.loopes-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: var(--loopes-font);
+    line-height: 1.5;
+    color: var(--loopes-text);
+    background: var(--loopes-bg-secondary);
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+.loopes-badge--primary {
+    color: var(--loopes-primary);
+    background: var(--loopes-primary-light);
+}
+
+.loopes-badge--success {
+    color: var(--loopes-success-text);
+    background: var(--loopes-success-light);
+}
+
+.loopes-badge--error {
+    color: var(--loopes-error-text);
+    background: var(--loopes-error-light);
+}
+
+.loopes-badge--warning {
+    color: var(--loopes-warning-text);
+    background: var(--loopes-warning-light);
+}
+
+.loopes-badge--dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border-radius: 50%;
+}
+
+.loopes-badge--dot.loopes-badge--primary { background: var(--loopes-primary); }
+.loopes-badge--dot.loopes-badge--success { background: var(--loopes-success); }
+.loopes-badge--dot.loopes-badge--error   { background: var(--loopes-error); }
+.loopes-badge--dot.loopes-badge--warning { background: var(--loopes-warning); }

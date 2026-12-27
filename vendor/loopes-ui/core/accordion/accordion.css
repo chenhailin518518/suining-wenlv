@@ -1,0 +1,94 @@
+.loopes-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.loopes-accordion__item {
+    border: 1px solid var(--loopes-border);
+    border-radius: var(--loopes-radius-lg);
+    overflow: hidden;
+    transition: box-shadow 0.3s ease;
+}
+
+.loopes-accordion__item:hover {
+    box-shadow: var(--loopes-shadow-sm);
+}
+
+.loopes-accordion__item.active {
+    box-shadow: var(--loopes-shadow);
+    border-color: var(--loopes-primary);
+}
+
+.loopes-accordion__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 18px 22px;
+    border: none;
+    background: var(--loopes-bg);
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--loopes-text);
+    font-family: var(--loopes-font);
+    text-align: left;
+    gap: 12px;
+    transition: background 0.2s ease;
+}
+
+.loopes-accordion__header:hover {
+    background: var(--loopes-bg-secondary);
+}
+
+.loopes-accordion__icon {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+}
+
+.loopes-accordion__icon svg {
+    width: 16px;
+    height: 16px;
+    fill: var(--loopes-text-muted);
+    transition: fill 0.2s ease;
+}
+
+.loopes-accordion__item.active .loopes-accordion__icon {
+    transform: rotate(180deg);
+}
+
+.loopes-accordion__item.active .loopes-accordion__icon svg {
+    fill: var(--loopes-primary);
+}
+
+.loopes-accordion__body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), padding 0.35s ease;
+    padding: 0 22px;
+}
+
+.loopes-accordion__body-inner {
+    padding-bottom: 20px;
+    font-size: 14px;
+    color: var(--loopes-text-secondary);
+    line-height: 1.7;
+}
+
+.loopes-accordion__body p {
+    margin: 0 0 8px;
+}
+
+.loopes-accordion__body p:last-child {
+    margin-bottom: 0;
+}
+
+.loopes-accordion__item.active .loopes-accordion__body {
+    padding: 0 22px;
+}

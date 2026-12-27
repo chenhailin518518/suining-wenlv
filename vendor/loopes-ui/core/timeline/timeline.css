@@ -1,0 +1,164 @@
+/* ====== Timeline 时间线 ====== */
+.loopes-timeline {
+    position: relative;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.loopes-timeline::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: 15px;
+    width: 2px;
+    background: var(--loopes-border);
+}
+
+.loopes-timeline__item {
+    position: relative;
+    padding: 0 0 32px 44px;
+}
+
+.loopes-timeline__item:last-child {
+    padding-bottom: 0;
+}
+
+.loopes-timeline__dot {
+    position: absolute;
+    left: 8px;
+    top: 4px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--loopes-bg);
+    border: 3px solid var(--loopes-border);
+    z-index: 1;
+    transition: all 0.3s ease;
+}
+
+.loopes-timeline__item--primary .loopes-timeline__dot {
+    border-color: var(--loopes-primary);
+    background: var(--loopes-primary);
+}
+
+.loopes-timeline__item--success .loopes-timeline__dot {
+    border-color: var(--loopes-success);
+    background: var(--loopes-success);
+}
+
+.loopes-timeline__item--warning .loopes-timeline__dot {
+    border-color: var(--loopes-warning);
+    background: var(--loopes-warning);
+}
+
+.loopes-timeline__item--error .loopes-timeline__dot {
+    border-color: var(--loopes-error);
+    background: var(--loopes-error);
+}
+
+.loopes-timeline__item--info .loopes-timeline__dot {
+    border-color: var(--loopes-info);
+    background: var(--loopes-info);
+}
+
+.loopes-timeline__meta {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--loopes-text-light);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+}
+
+.loopes-timeline__title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--loopes-text);
+    margin: 0 0 4px;
+    line-height: 1.5;
+}
+
+.loopes-timeline__desc {
+    font-size: 13px;
+    color: var(--loopes-text-light);
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* 交替时间线（左右交替） */
+.loopes-timeline--alternate .loopes-timeline__item:nth-child(odd) {
+    padding-left: 0;
+    padding-right: calc(50% + 44px);
+    text-align: right;
+}
+
+.loopes-timeline--alternate .loopes-timeline__item:nth-child(even) {
+    padding-left: calc(50% + 44px);
+    padding-right: 0;
+}
+
+.loopes-timeline--alternate .loopes-timeline__item:nth-child(odd) .loopes-timeline__dot {
+    left: auto;
+    right: calc(50% - 8px);
+}
+
+.loopes-timeline--alternate .loopes-timeline__item:nth-child(even) .loopes-timeline__dot {
+    left: calc(50% - 8px);
+}
+
+.loopes-timeline--alternate::before {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* 紧凑时间线 */
+.loopes-timeline--compact .loopes-timeline__item {
+    padding-bottom: 20px;
+}
+
+.loopes-timeline--compact .loopes-timeline__title {
+    font-size: 14px;
+}
+
+.loopes-timeline--compact .loopes-timeline__desc {
+    font-size: 12px;
+}
+
+/* 卡片式时间线 */
+.loopes-timeline--card .loopes-timeline__item {
+    padding-bottom: 24px;
+}
+
+.loopes-timeline--card .loopes-timeline__content {
+    background: var(--loopes-bg);
+    border: 1px solid var(--loopes-border-light);
+    border-radius: var(--loopes-radius);
+    padding: 16px 20px;
+    box-shadow: var(--loopes-shadow-sm);
+}
+
+.loopes-timeline--card .loopes-timeline__content:hover {
+    border-color: var(--loopes-primary-light);
+    box-shadow: 0 4px 12px rgba(var(--loopes-primary-rgb), 0.08);
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+    .loopes-timeline--alternate .loopes-timeline__item {
+        padding-left: 44px !important;
+        padding-right: 0 !important;
+        text-align: left !important;
+    }
+
+    .loopes-timeline--alternate .loopes-timeline__item .loopes-timeline__dot {
+        left: 8px !important;
+        right: auto !important;
+    }
+
+    .loopes-timeline--alternate::before {
+        left: 15px;
+        transform: none;
+    }
+}

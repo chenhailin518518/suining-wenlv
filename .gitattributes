@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.mp4 binary
+*.png binary
+*.jpg binary
+*.woff2 binary
+vendor/loopes-ui/** -text -whitespace
+src/brush-license.txt -text -whitespace

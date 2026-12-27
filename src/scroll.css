@@ -1,0 +1,75 @@
+/* Decorative handscroll, separate from the documentary imagery. */
+#culture,#visit,#plan,#explore,#tips,#film,body{isolation:isolate;position:relative}
+#culture{background:#fbefda url(media/ink.png) center bottom/100% 100% no-repeat}
+#culture:before,#visit:before,#plan:before,#tips:before,#film:before{content:'';inset:0;position:absolute;pointer-events:none;z-index:-1}
+#culture:before{background:linear-gradient(90deg,transparent 4%,#fffbec26 13%,#fffbef7a 44%,#fffbecba 76%,#fff7e9ae 87%,transparent 95%)}
+#culture .crossing{padding-block:clamp(64px,6.4vw,130px) clamp(94px,8.7vw,166px)}
+#culture .banks{border:5px solid #fffdf4;box-shadow:0 12px 32px #1a2d2f29,0 0 0 1px #af905b66;outline:1px solid #ffffffb0;outline-offset:-10px}
+#culture .bankText h2,#eat h2{color:#113f43}#culture .bankText h2:after{content:'遂宁';font:400 .3em/1.2 var(--brush);display:inline-block;border:2px solid #aa3c22;color:#aa3c22;writing-mode:vertical-rl;vertical-align:middle;padding:2px;transform:rotate(4deg);margin-left:12px;border-radius:3px}
+#bankViews{border-color:#ad8c64}.bankText p,#bankStory{color:#27383c}.bankLinks,.bankText small{color:#862c19}
+#explore{border-bottom:1px solid #b3986170;background:linear-gradient(95deg,#122e35ef,#1b4446e8 62%,#132e34f5),url(media/hill.jpg) center 42%/cover;color:#fff6e3;padding-block:30px}
+.quick svg{color:#eac88b}.quick span{color:#e1e6d9}.quick a+a{border-color:#efd5a449}.quick a:hover,.quick a:focus-visible{color:#ffda95}
+/* The river at the foot of each photograph meets the paper below it. */
+#visit,#plan{--sheet:#faf5e7;--edge:max(12%,50% - 550px);background:var(--sheet)}
+#plan{--sheet:#f8f5e5}
+#visit:before,#plan:before{background:linear-gradient(90deg,#fff8e400,#fffaf1e3 var(--edge) calc(100% - var(--edge)),#fff8e400),url(media/ink.png) center bottom/100% 100vh no-repeat fixed;opacity:.78}
+#plan:before{background:linear-gradient(90deg,#f8f4e953,#fffdf3f3 var(--edge) calc(100% - var(--edge)),#f6f7e961),url(media/lotus.jpg) 54% center/cover no-repeat fixed;opacity:.82}
+.banner{isolation:isolate;overflow:hidden;position:relative;text-shadow:0 2px 7px #05162396}
+#visit .banner{background:#183948}
+#scenery,#scenery img,.banner:before{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#scenery{z-index:-2}#scenery img{object-position:50% 48%}
+#visit .banner:before{content:'';z-index:-1;background:linear-gradient(90deg,#031f29ed,#062536aa 29%,#052d3a09 59%,#05192494 94%),linear-gradient(0deg,#0626278f,transparent 55%)}
+#visit[data-scene="5"] .banner:before{background:linear-gradient(95deg,#10363be6,#183c3ddc 31%,#3e504933 64%,#183d38b8 86%)}
+#visit[data-scene="5"] .banner h2:after{content:'山水插画';font:400 .91rem/1.6 var(--loopes-font);letter-spacing:.06em;margin-left:1em;vertical-align:middle;color:#fff2c8}
+.banner .wide{padding-block:32px 66px;min-height:clamp(265px,21vw,362px)}
+.banner .wide a{font-size:var(--reading);transition:color .2s,transform .2s}
+.banner .wide a:hover{transform:translateX(4px)}
+.banner h2{font-size:clamp(52px,4.65vw,78px);letter-spacing:.075em}
+.banner .riverEdge{position:absolute;inset:auto 0 -1px;stroke:none;width:100%;height:clamp(48px,5.7vw,100px);color:var(--sheet)}
+#visit>.pad,#plan>.pad{padding-block:32px 76px}
+#visit:before,#plan:before{mask-image:linear-gradient(to bottom,transparent clamp(265px,21vw,362px),#000 calc(clamp(265px,21vw,362px) + 110px))}
+#filters,#routeFilters{border-color:#b69b6d78}
+#filters button,#routeFilters button{font-size:1.125rem;min-height:44px}
+#filters button[aria-pressed=true],#routeFilters button[aria-pressed=true]{color:#8c301d;border-image:linear-gradient(100deg,#cb804a,#a33a1f 20% 86%,#e9ad58) 1}
+.filterRow,.filterRow .plain,#nResult,#onlySaved,.spotText small,.region,.buttons button,.routeText p,.routeText summary,.bankLinks,.origin{font-size:1rem}
+.filterRow .find,.filterRow select,#onlySaved{background:#fffef8;border:1px solid #c5bb9f;min-height:42px;border-radius:3px}
+.filterRow .find input::placeholder{color:#536062;opacity:1}
+.spotText small,.routeText p{color:#425454}
+.spotText h3,.routeCard h3,#detail h3,#mine h3{color:#143f42}
+.spot .photo,.routeCard .side{box-shadow:0 5px 14px #463c281c}
+.spot .photo:after,.routeCard .side:after{content:'';position:absolute;inset:5px;border:1px solid #fffbe393;pointer-events:none}
+.spot .photo:after{transition:inset .4s,border-color .4s}
+.spot:has([data-place]:is(:hover,:focus-visible)) .photo:after{inset:11px;border-color:#fff0c8}
+.spot.countyStop .photo,#motif.smallPhoto{background:linear-gradient(#f7eac7ab,#f7ead088),url(media/ink.png) center/100% 100%}
+#motif.smallPhoto img{box-shadow:0 0 0 7px #fffdf6,0 8px 18px #643d2855;width:min(82%,207px)}
+#mine,#fallback,.mapPanel,#place{background:linear-gradient(#fffcf1a6,#fffcf1f2 96px),url(media/ink.png) center 41%/cover;border-color:#c9b894}
+#mine .loopes-timeline__desc,#mapRegions button,.mapRow [data-pin],.mapActions,#district #spotAddr{font-size:1rem}
+#mine h3,.mapPanel h3{color:#163f42}
+#mine .loopes-timeline__item:not(.arrived) .loopes-timeline__dot{border-color:#26726a}
+#visit .spot:only-child{grid-column:1/-1}
+#visit .spot:not(.countyStop):only-child .photo img{object-position:50% 17%}
+#visit[data-scene="3"] .spot:only-child .photo img{object-position:center}
+.spot [src="media/p4.jpg"],#motif [src="media/p4.jpg"]{object-position:50% top}
+#film{background:linear-gradient(90deg,#041529e8,#102237af 55%,#13202ad9),url(media/4.jpg) center 67%/cover}
+#film .wide{padding-block:54px 70px}#clips img{outline:1px solid #fff9;outline-offset:-4px}#film a{color:#ffdfab}#clips span{box-shadow:0 6px 16px #06111a44}
+#tips{background:#f5f2e6}#tips h2{font:400 clamp(40px,3.5vw,56px)/1.3 var(--brush);color:#143d40}#tips:before{background:linear-gradient(90deg,#fff9ed2b,#fffaede6 24% 76%,#fff9ed30),url(media/ink.png) center 80%/100% 100%;opacity:.79}
+#faq{background:#fffcf4ea}.loopes-accordion__item{background:transparent;border-color:#d9dccf}.loopes-accordion__header{background:transparent}
+#eat .feature{padding-block:65px}#eat{background:linear-gradient(105deg,#f3e3c6d9,#fff4e2fa 40%,#fff6e4f2 70%,#bb6b4970),url(media/p4.jpg) right 60%/cover}
+#eat img{border-radius:2px;border:5px solid #fff9ee;box-shadow:0 6px 20px #54482820}
+footer{background:linear-gradient(90deg,#0a262ded,#091c2ef2),url(media/4.jpg) center 75%/cover}
+@media(max-width:1270px){#culture:before{background:linear-gradient(90deg,#fff8e515,#fff9eabd 62%,#fffaebe0 90%,#fff9e536)}#culture .crossing{padding-block:54px 88px}#visit,#plan{--edge:8%}}
+@media(max-width:940px){#culture{background-size:auto 100%;background-position:57% center}#culture:before{background:linear-gradient(90deg,transparent,#fff9eaba 40%,#fff9ead6 90%,#fff8e51c)}#culture .crossing{padding-block:50px 76px}#visit,#plan{--edge:5%}#visit:before,#plan:before{background-attachment:scroll;background-size:auto,100% 560px;background-repeat:no-repeat,repeat-y;background-position:0 0,center 266px;mask:linear-gradient(transparent,#000 18% 86%,transparent) center 266px/100% 560px repeat-y;opacity:.65}#tips:before{background-size:auto,auto 100%}.largeType #culture{background-size:100% auto;background-position:center bottom}.largeType #culture:before{background:linear-gradient(#fff7e3,transparent 50%,#fff8e9ce 80%,transparent)}
+.banner .wide{gap:7px}#filters,#routeFilters{column-gap:19px}#filters button,#routeFilters button{font-size:var(--reading)}
+#mapRegions button,.mapRow [data-pin],.mapActions{font-size:var(--small)}}
+@media(max-width:740px){#explore{padding-block:22px}.quick a:nth-child(4){border:0}#culture,.largeType #culture{background:url(media/ink.png) center bottom/100% 340px no-repeat,url(media/ink.png) left top/auto 68% no-repeat,#fff3d9}#culture:before,.largeType #culture:before{background:linear-gradient(to top,transparent 0 88px,#fff9e9e8 155px,#fff5df 340px,#fff6dfd9 68%,transparent 94%)}#culture .crossing{padding-block:35px 148px}
+#visit:before,#plan:before{mask:linear-gradient(transparent,#000 16% 84%,transparent) center 229px/100% 490px repeat-y;background:linear-gradient(90deg,#fff8e884,#fff8eae0 13% 87%,#fff8e867),url(media/ink.png) center 229px/100% 490px repeat-y;opacity:.9}
+#plan:before{mask-size:100% 840px;background:linear-gradient(#fffcf0d9,#faf9f2f2 35%,#fffcf0e6),url(media/lotus.jpg) center 229px/auto 840px repeat-y}
+.banner .wide{min-height:228px;padding-block:26px 48px;flex-direction:column;align-items:flex-start;align-content:flex-start;justify-content:center;gap:4px}
+.banner h2{font-size:clamp(39px,11.7vw,51px);margin-bottom:6px}.banner .wide a{font-size:1rem;padding-block:5px}.banner p{line-height:1.6;text-wrap:pretty}
+#visit .banner:before,#visit[data-scene="5"] .banner:before{background:linear-gradient(90deg,#041d28d9,#091b2b76 79%),linear-gradient(180deg,transparent,#0d27366b)}
+#plan .banner{background-image:linear-gradient(90deg,#071922ef,#11232969),url(media/hill.jpg)}
+#visit>.pad,#plan>.pad{padding-block:19px 50px}#filters,#routeFilters{column-gap:16px}#filters button,#routeFilters button{font-size:1rem}
+.filterRow{gap:7px 10px}.filterRow label{display:flex;align-items:center}.filterRow select{padding-inline:3px}.filterRow #onlySaved{padding-inline:7px}
+.filterRow,.filterRow .plain,#nResult,#onlySaved,.region,.spotText small,.buttons button,.routeText p,.routeText summary{font-size:var(--small)}.find input{font-size:1rem}
+#district #spotAddr{font-size:var(--small)}
+#film .wide{padding-block:33px 40px}#eat .feature{padding-block:36px}#tips:before{background-size:auto,auto 100%}#tips .wide{padding-bottom:76px}}

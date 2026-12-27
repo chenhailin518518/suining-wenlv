@@ -1,0 +1,301 @@
+/* ========================================
+ * LoopesUI 栅格系统（Grid & Layout）
+ *
+ * 两种模式：
+ *   1. Container / Row / Col 体系（类似 Bootstrap 栅格）
+ *   2. loopes-grid--* 快捷 CSS Grid（保留原有）
+ *
+ * 响应式断点：
+ *   xs: <576px
+ *   sm: >=576px
+ *   md: >=768px
+ *   lg: >=992px
+ *   xl: >=1200px
+ * ======================================== */
+
+/* ===== Container ===== */
+.loopes-container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--loopes-space);
+    padding-right: var(--loopes-space);
+    box-sizing: border-box;
+}
+
+.loopes-container--fluid {
+    max-width: none;
+}
+
+/* Container 尺寸变体 */
+.loopes-container--xs {
+    max-width: 580px;
+}
+
+.loopes-container--sm {
+    max-width: 780px;
+}
+
+.loopes-container--md {
+    max-width: 980px;
+}
+
+.loopes-container--lg {
+    max-width: 1200px;
+}
+
+.loopes-container--xl {
+    max-width: 1400px;
+}
+
+@media (min-width: 576px) {
+    .loopes-container { max-width: 540px; }
+}
+@media (min-width: 768px) {
+    .loopes-container { max-width: 720px; }
+}
+@media (min-width: 992px) {
+    .loopes-container { max-width: 960px; }
+}
+@media (min-width: 1200px) {
+    .loopes-container { max-width: 1140px; }
+}
+@media (min-width: 1400px) {
+    .loopes-container { max-width: 1320px; }
+}
+
+/* ===== Row ===== */
+.loopes-row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-left: calc(-1 * var(--loopes-space));
+    margin-right: calc(-1 * var(--loopes-space));
+    box-sizing: border-box;
+}
+
+.loopes-row--no-gutters {
+    margin-left: 0;
+    margin-right: 0;
+}
+.loopes-row--no-gutters > [class*="loopes-col"] {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.loopes-row--gap-sm {
+    margin-left: calc(-1 * var(--loopes-space-sm));
+    margin-right: calc(-1 * var(--loopes-space-sm));
+}
+.loopes-row--gap-sm > [class*="loopes-col"] {
+    padding-left: var(--loopes-space-sm);
+    padding-right: var(--loopes-space-sm);
+}
+
+.loopes-row--gap-lg {
+    margin-left: calc(-1 * var(--loopes-space-lg));
+    margin-right: calc(-1 * var(--loopes-space-lg));
+}
+.loopes-row--gap-lg > [class*="loopes-col"] {
+    padding-left: var(--loopes-space-lg);
+    padding-right: var(--loopes-space-lg);
+}
+
+/* ===== Col 基础 ===== */
+[class*="loopes-col"] {
+    box-sizing: border-box;
+    padding-left: var(--loopes-space);
+    padding-right: var(--loopes-space);
+    min-width: 0;
+}
+
+.loopes-col { flex: 1 0 0%; }
+.loopes-col-auto { flex: 0 0 auto; width: auto; }
+
+/* ===== 固定列宽 (1-12) ===== */
+.loopes-col-1  { flex: 0 0 8.333333%; max-width: 8.333333%; }
+.loopes-col-2  { flex: 0 0 16.666667%; max-width: 16.666667%; }
+.loopes-col-3  { flex: 0 0 25%; max-width: 25%; }
+.loopes-col-4  { flex: 0 0 33.333333%; max-width: 33.333333%; }
+.loopes-col-5  { flex: 0 0 41.666667%; max-width: 41.666667%; }
+.loopes-col-6  { flex: 0 0 50%; max-width: 50%; }
+.loopes-col-7  { flex: 0 0 58.333333%; max-width: 58.333333%; }
+.loopes-col-8  { flex: 0 0 66.666667%; max-width: 66.666667%; }
+.loopes-col-9  { flex: 0 0 75%; max-width: 75%; }
+.loopes-col-10 { flex: 0 0 83.333333%; max-width: 83.333333%; }
+.loopes-col-11 { flex: 0 0 91.666667%; max-width: 91.666667%; }
+.loopes-col-12 { flex: 0 0 100%; max-width: 100%; }
+
+/* ===== 响应式列 ===== */
+@media (min-width: 576px) {
+    .loopes-col-sm { flex: 1 0 0%; }
+    .loopes-col-sm-auto { flex: 0 0 auto; width: auto; }
+    .loopes-col-sm-1  { flex: 0 0 8.333333%; max-width: 8.333333%; }
+    .loopes-col-sm-2  { flex: 0 0 16.666667%; max-width: 16.666667%; }
+    .loopes-col-sm-3  { flex: 0 0 25%; max-width: 25%; }
+    .loopes-col-sm-4  { flex: 0 0 33.333333%; max-width: 33.333333%; }
+    .loopes-col-sm-5  { flex: 0 0 41.666667%; max-width: 41.666667%; }
+    .loopes-col-sm-6  { flex: 0 0 50%; max-width: 50%; }
+    .loopes-col-sm-7  { flex: 0 0 58.333333%; max-width: 58.333333%; }
+    .loopes-col-sm-8  { flex: 0 0 66.666667%; max-width: 66.666667%; }
+    .loopes-col-sm-9  { flex: 0 0 75%; max-width: 75%; }
+    .loopes-col-sm-10 { flex: 0 0 83.333333%; max-width: 83.333333%; }
+    .loopes-col-sm-11 { flex: 0 0 91.666667%; max-width: 91.666667%; }
+    .loopes-col-sm-12 { flex: 0 0 100%; max-width: 100%; }
+}
+
+@media (min-width: 768px) {
+    .loopes-col-md { flex: 1 0 0%; }
+    .loopes-col-md-auto { flex: 0 0 auto; width: auto; }
+    .loopes-col-md-1  { flex: 0 0 8.333333%; max-width: 8.333333%; }
+    .loopes-col-md-2  { flex: 0 0 16.666667%; max-width: 16.666667%; }
+    .loopes-col-md-3  { flex: 0 0 25%; max-width: 25%; }
+    .loopes-col-md-4  { flex: 0 0 33.333333%; max-width: 33.333333%; }
+    .loopes-col-md-5  { flex: 0 0 41.666667%; max-width: 41.666667%; }
+    .loopes-col-md-6  { flex: 0 0 50%; max-width: 50%; }
+    .loopes-col-md-7  { flex: 0 0 58.333333%; max-width: 58.333333%; }
+    .loopes-col-md-8  { flex: 0 0 66.666667%; max-width: 66.666667%; }
+    .loopes-col-md-9  { flex: 0 0 75%; max-width: 75%; }
+    .loopes-col-md-10 { flex: 0 0 83.333333%; max-width: 83.333333%; }
+    .loopes-col-md-11 { flex: 0 0 91.666667%; max-width: 91.666667%; }
+    .loopes-col-md-12 { flex: 0 0 100%; max-width: 100%; }
+}
+
+@media (min-width: 992px) {
+    .loopes-col-lg { flex: 1 0 0%; }
+    .loopes-col-lg-auto { flex: 0 0 auto; width: auto; }
+    .loopes-col-lg-1  { flex: 0 0 8.333333%; max-width: 8.333333%; }
+    .loopes-col-lg-2  { flex: 0 0 16.666667%; max-width: 16.666667%; }
+    .loopes-col-lg-3  { flex: 0 0 25%; max-width: 25%; }
+    .loopes-col-lg-4  { flex: 0 0 33.333333%; max-width: 33.333333%; }
+    .loopes-col-lg-5  { flex: 0 0 41.666667%; max-width: 41.666667%; }
+    .loopes-col-lg-6  { flex: 0 0 50%; max-width: 50%; }
+    .loopes-col-lg-7  { flex: 0 0 58.333333%; max-width: 58.333333%; }
+    .loopes-col-lg-8  { flex: 0 0 66.666667%; max-width: 66.666667%; }
+    .loopes-col-lg-9  { flex: 0 0 75%; max-width: 75%; }
+    .loopes-col-lg-10 { flex: 0 0 83.333333%; max-width: 83.333333%; }
+    .loopes-col-lg-11 { flex: 0 0 91.666667%; max-width: 91.666667%; }
+    .loopes-col-lg-12 { flex: 0 0 100%; max-width: 100%; }
+}
+
+@media (min-width: 1200px) {
+    .loopes-col-xl { flex: 1 0 0%; }
+    .loopes-col-xl-auto { flex: 0 0 auto; width: auto; }
+    .loopes-col-xl-1  { flex: 0 0 8.333333%; max-width: 8.333333%; }
+    .loopes-col-xl-2  { flex: 0 0 16.666667%; max-width: 16.666667%; }
+    .loopes-col-xl-3  { flex: 0 0 25%; max-width: 25%; }
+    .loopes-col-xl-4  { flex: 0 0 33.333333%; max-width: 33.333333%; }
+    .loopes-col-xl-5  { flex: 0 0 41.666667%; max-width: 41.666667%; }
+    .loopes-col-xl-6  { flex: 0 0 50%; max-width: 50%; }
+    .loopes-col-xl-7  { flex: 0 0 58.333333%; max-width: 58.333333%; }
+    .loopes-col-xl-8  { flex: 0 0 66.666667%; max-width: 66.666667%; }
+    .loopes-col-xl-9  { flex: 0 0 75%; max-width: 75%; }
+    .loopes-col-xl-10 { flex: 0 0 83.333333%; max-width: 83.333333%; }
+    .loopes-col-xl-11 { flex: 0 0 91.666667%; max-width: 91.666667%; }
+    .loopes-col-xl-12 { flex: 0 0 100%; max-width: 100%; }
+}
+
+/* ===== Row 对齐工具 ===== */
+.loopes-row--top { align-items: flex-start; }
+.loopes-row--middle { align-items: center; }
+.loopes-row--bottom { align-items: flex-end; }
+.loopes-row--stretch { align-items: stretch; }
+
+.loopes-row--start { justify-content: flex-start; }
+.loopes-row--center { justify-content: center; }
+.loopes-row--end { justify-content: flex-end; }
+.loopes-row--around { justify-content: space-around; }
+.loopes-row--between { justify-content: space-between; }
+
+/* ===== Col 偏移 ===== */
+.loopes-offset-1  { margin-left: 8.333333%; }
+.loopes-offset-2  { margin-left: 16.666667%; }
+.loopes-offset-3  { margin-left: 25%; }
+.loopes-offset-4  { margin-left: 33.333333%; }
+.loopes-offset-5  { margin-left: 41.666667%; }
+.loopes-offset-6  { margin-left: 50%; }
+.loopes-offset-7  { margin-left: 58.333333%; }
+.loopes-offset-8  { margin-left: 66.666667%; }
+.loopes-offset-9  { margin-left: 75%; }
+.loopes-offset-10 { margin-left: 83.333333%; }
+.loopes-offset-11 { margin-left: 91.666667%; }
+
+/* ===== 原有 loopes-grid--* 快捷模式（保留兼容） ===== */
+.loopes-grid {
+    display: grid;
+    gap: var(--loopes-grid-gap);
+}
+
+.loopes-grid--2 { grid-template-columns: repeat(2, 1fr); }
+.loopes-grid--3 { grid-template-columns: repeat(3, 1fr); }
+.loopes-grid--4 { grid-template-columns: repeat(4, 1fr); }
+.loopes-grid--5 { grid-template-columns: repeat(5, 1fr); }
+.loopes-grid--6 { grid-template-columns: repeat(6, 1fr); }
+
+.loopes-grid--auto {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+.loopes-grid--auto-sm {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+.loopes-grid--auto-lg {
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+}
+
+.loopes-grid--narrow { gap: 16px; }
+.loopes-grid--wide { gap: 40px; }
+
+.loopes-grid__item { min-width: 0; }
+
+.loopes-grid--center { justify-items: center; }
+.loopes-grid--top { align-items: start; }
+.loopes-grid--middle { align-items: center; }
+.loopes-grid--bottom { align-items: end; }
+
+@media (max-width: 768px) {
+    .loopes-grid--2,
+    .loopes-grid--3,
+    .loopes-grid--4,
+    .loopes-grid--5,
+    .loopes-grid--6 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 576px) {
+    .loopes-grid--2,
+    .loopes-grid--3,
+    .loopes-grid--4,
+    .loopes-grid--5,
+    .loopes-grid--6 {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== 通用区块容器（来自主题项目） ===== */
+.loopes-section-block {
+    position: relative;
+    padding: 80px 0;
+}
+
+@media (max-width: 768px) {
+    .loopes-section-block {
+        padding: 50px 0;
+    }
+}
+
+/* ===== 响应式可见性（覆盖 utilities 中的 display 控制） ===== */
+.loopes-hidden-sm { display: none; }
+@media (min-width: 576px) {
+    .loopes-hidden-sm { display: revert; }
+    .loopes-visible-sm { display: none !important; }
+}
+@media (min-width: 768px) {
+    .loopes-hidden-md { display: none; }
+    .loopes-visible-md { display: none !important; }
+}
+@media (min-width: 992px) {
+    .loopes-hidden-lg { display: none; }
+    .loopes-visible-lg { display: none !important; }
+}

@@ -1,0 +1,155 @@
+/* ====== 进度条 ====== */
+.loopes-progress {
+    width: 100%;
+    height: 8px;
+    background: var(--loopes-bg-tertiary);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.loopes-progress__bar {
+    height: 100%;
+    background: var(--loopes-primary);
+    border-radius: 4px;
+    transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    min-width: 0;
+    position: relative;
+}
+
+.loopes-progress__bar--success { background: var(--loopes-success); }
+.loopes-progress__bar--error   { background: var(--loopes-error); }
+.loopes-progress__bar--warning { background: var(--loopes-warning); }
+.loopes-progress__bar--info    { background: var(--loopes-info); }
+
+/* 尺寸 */
+.loopes-progress--xs {
+    height: 3px;
+    border-radius: 2px;
+}
+.loopes-progress--xs .loopes-progress__bar {
+    border-radius: 2px;
+}
+
+.loopes-progress--sm {
+    height: 6px;
+    border-radius: 3px;
+}
+.loopes-progress--sm .loopes-progress__bar {
+    border-radius: 3px;
+}
+
+.loopes-progress--lg {
+    height: 14px;
+    border-radius: 7px;
+}
+.loopes-progress--lg .loopes-progress__bar {
+    border-radius: 7px;
+}
+
+.loopes-progress--xl {
+    height: 20px;
+    border-radius: 10px;
+}
+.loopes-progress--xl .loopes-progress__bar {
+    border-radius: 10px;
+}
+
+/* 条纹 */
+.loopes-progress--striped .loopes-progress__bar {
+    background-image: linear-gradient(
+        45deg,
+        rgba(255, 255, 255, 0.15) 25%,
+        transparent 25%,
+        transparent 50%,
+        rgba(255, 255, 255, 0.15) 50%,
+        rgba(255, 255, 255, 0.15) 75%,
+        transparent 75%,
+        transparent
+    );
+    background-size: 1rem 1rem;
+}
+
+.loopes-progress--animated .loopes-progress__bar {
+    animation: loopes-progress-stripes 1s linear infinite;
+}
+
+/* 渐变进度条 */
+.loopes-progress--gradient .loopes-progress__bar--primary {
+    background: linear-gradient(90deg, var(--loopes-primary), #4f46e5);
+}
+.loopes-progress--gradient .loopes-progress__bar--success {
+    background: linear-gradient(90deg, var(--loopes-success), #06b6d4);
+}
+.loopes-progress--gradient .loopes-progress__bar--warning {
+    background: linear-gradient(90deg, var(--loopes-warning), #f97316);
+}
+.loopes-progress--gradient .loopes-progress__bar--error {
+    background: linear-gradient(90deg, var(--loopes-error), #f43f5e);
+}
+
+@keyframes loopes-progress-stripes {
+    from { background-position: 1rem 0; }
+    to   { background-position: 0 0; }
+}
+
+/* 带标签的进度条容器 */
+.loopes-progress-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.loopes-progress-wrap__label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-family: var(--loopes-font);
+    color: var(--loopes-text-secondary);
+}
+
+/* ===== 圆形进度条 ===== */
+.loopes-progress-circle {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.loopes-progress-circle svg {
+    transform: rotate(-90deg);
+}
+
+.loopes-progress-circle__bg {
+    fill: none;
+    stroke: var(--loopes-bg-tertiary);
+}
+
+.loopes-progress-circle__bar {
+    fill: none;
+    stroke: var(--loopes-primary);
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.loopes-progress-circle__bar--success { stroke: var(--loopes-success); }
+.loopes-progress-circle__bar--warning { stroke: var(--loopes-warning); }
+.loopes-progress-circle__bar--error   { stroke: var(--loopes-error); }
+.loopes-progress-circle__bar--info    { stroke: var(--loopes-info); }
+
+.loopes-progress-circle__text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--loopes-text);
+    font-family: var(--loopes-font);
+}
+
+.loopes-progress-circle__text--sm {
+    font-size: 14px;
+}
+.loopes-progress-circle__text--lg {
+    font-size: 24px;
+}

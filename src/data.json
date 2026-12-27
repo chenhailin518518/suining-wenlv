@@ -1,0 +1,262 @@
+{
+  "sources": [
+    [
+      "遂宁市政府 · 遂宁概况",
+      "https://www.suining.gov.cn/suining/1a1485b8448d1a3370c4210788bc3a21.html"
+    ],
+    [
+      "船山区政府 · 世界荷花博览园",
+      "https://www.chuanshan.gov.cn/xinwen/show/888a45b865e54ca88380284fa1fccbbc.html"
+    ],
+    [
+      "遂宁市政府 · 夏游遂宁与赏荷季节",
+      "https://www.suining.gov.cn/xinwen/show/da6b6261c570be93282a284e6d098640.html"
+    ],
+    [
+      "市文旅局 · 广德寺的位置与布局",
+      "https://swglyj.suining.gov.cn/xinwen/show/5296f913a05b481c8da1d872b2dac0a3.html"
+    ],
+    [
+      "市文旅局 · 广德景区与圣旨坊",
+      "https://swglyj.suining.gov.cn/xinwen/show/8ac4bafe971748c59c446d9ccd718148.html"
+    ],
+    [
+      "市文旅局 · 灵泉景区与观音阁",
+      "https://swglyj.suining.gov.cn/xinwen/show/ed85ad08cdc64b0683b6f22f6d705b1c.html"
+    ],
+    [
+      "市文旅局 · 涪江两岸的寺院",
+      "https://swglyj.suining.gov.cn/xinwen/show/0b89bebca0a3488da4236305dc8ca4aa.html"
+    ],
+    [
+      "市文旅局 · 四川宋瓷博物馆新馆",
+      "https://swglyj.suining.gov.cn/xinwen/show/198cea69e82a4b1b8c1a1294db3ac8fa.html"
+    ],
+    [
+      "遂宁市政府 · 青釉荷叶盖罐",
+      "https://www.suining.gov.cn/xinwen/show/d9797a327b859a0873395cea4ff1fa03.html"
+    ],
+    [
+      "市文旅局 · 遂宁小吃“冲”",
+      "https://swglyj.suining.gov.cn/xinwen/show/e4e3abec38a9d3289d8cfec7b11699de.html"
+    ],
+    [
+      "蓬溪县政府 · 高洞尼众禅院",
+      "https://www.pengxi.gov.cn/xinwen/show/c0723761a5b842ddb54b15011698562e.html"
+    ],
+    [
+      "遂宁市政府 · 高洞庙及石刻，附件第 5 项",
+      "https://www.suining.gov.cn/gongkai/show/b82cd6ab7d771b88560975758c4a7814.html"
+    ],
+    [
+      "川观新闻 · 高洞庙别名与石刻",
+      "https://cbgc.scol.com.cn/news/376733"
+    ],
+    [
+      "船山区政府 · 观音湖湿地公园及周边",
+      "https://www.chuanshan.gov.cn/xinwen/show/a5dbee233ff8422bb58848b1e059f9ad.html"
+    ],
+    [
+      "遂宁市政府 · 地方历史与民间传说",
+      "https://www.suining.gov.cn/suining/9662ff43a3699a201f620fc930dfbd4e.html"
+    ]
+  ],
+  "places": [
+    {
+      "cat": 2,
+      "name": "圣莲岛 · 世界荷花博览园",
+      "short": "圣莲岛",
+      "body": "圣莲岛在涪江江心，岛上的世界荷花博览园种有荷花和睡莲。夏天可沿栈道赏荷，也可以从岛上看遂宁两岸。",
+      "note": "6 至 8 月适合赏荷，花期随天气变化。其他季节可看江面和水生植物。",
+      "action": "走一段江心栈道，望两岸。夏天可以看荷花。",
+      "area": "船山区 · 涪江江心",
+      "key": "江岸 散步 夏日 荷塘 亲子 水景",
+      "query": "遂宁圣莲岛世界荷花博览园",
+      "refs": [
+        1,
+        2,
+        0
+      ],
+      "desc": "夏天沿栈道赏荷，回望涪江两岸。"
+    },
+    {
+      "cat": 1,
+      "name": "广德寺",
+      "short": "广德寺",
+      "body": "广德寺在城西卧龙山麓。沿中轴线进寺，会依次经过圣旨坊、碑亭、天王殿和大雄宝殿。圣旨坊是明代建筑，过去僧众在这里迎接圣旨。善济塔在中轴线西侧。",
+      "note": "以建筑和碑刻为线索。遵守现场参访提示，殿内拍照先征得允许。",
+      "action": "从圣旨坊走向大雄宝殿，留意中轴两侧的建筑。",
+      "area": "城西 · 卧龙山麓",
+      "key": "观音故里 古刹 寺庙 佛教 人文 古建筑",
+      "query": "四川遂宁广德寺",
+      "refs": [
+        3,
+        4,
+        6
+      ],
+      "desc": "穿过圣旨坊，沿中轴看明清建筑。"
+    },
+    {
+      "cat": 1,
+      "name": "灵泉寺",
+      "short": "灵泉寺",
+      "body": "灵泉寺与广德寺隔涪江相望。沿山路上行，看看古柏和依山而建的殿宇。体力允许，再到山顶的上寺看观音阁。",
+      "note": "沿途有山路，雨天注意防滑。若想少走台阶，请先核实可通行路线。",
+      "action": "沿灵泉山看古柏，量力前往上寺观音阁。",
+      "area": "河东新区 · 灵泉山",
+      "key": "观音故里 古刹 登山 寺庙 佛教 泉水",
+      "query": "遂宁灵泉寺灵泉风景区",
+      "refs": [
+        5,
+        6
+      ],
+      "desc": "沿山路穿过古柏，到上寺看观音阁。"
+    },
+    {
+      "cat": 3,
+      "name": "四川宋瓷博物馆",
+      "short": "宋瓷博物馆",
+      "body": "1991 年，遂宁金鱼村出土了一批南宋窖藏瓷器。龙泉窑青釉荷叶盖罐就出自这里。罐盖做成一张荷叶，边缘向下翻卷。",
+      "note": "新馆在河东新区德水北路遂宁市文化中心 D 区。开放和展品在展情况以馆方当日公告为准。",
+      "action": "到文化中心 D 区新馆，寻访金鱼村出土的南宋瓷器。",
+      "area": "河东新区 · 文化中心",
+      "key": "遂宁博物馆 遂宁市博物馆 室内 雨天 展览 文物 荷叶罐 亲子",
+      "query": "四川宋瓷博物馆 遂宁市文化中心D区",
+      "refs": [
+        7,
+        8
+      ],
+      "desc": "金鱼村出土的南宋窖藏瓷器。"
+    },
+    {
+      "cat": 4,
+      "name": "遂宁小吃“冲”",
+      "short": "遂宁小吃“冲”",
+      "body": "海带丝、萝卜丝和莴笋丝拌上黄芥末、辣椒、豆瓣酱，一口下去，芥末的辛香直往鼻子里冲。尝尝酸、甜、辣几种口味，有喜欢的再加一份。",
+      "note": "这是一道地方小吃。地图按关键词搜索，未指定店铺。对芥末或其他食材过敏，请提前询问用料。",
+      "action": "在市区找一份“冲”，点单前问问芥末的分量。",
+      "area": "市区 · 街巷寻味",
+      "key": "美食 吃饭 川味 冲冲 吃什么 特色菜 餐饮",
+      "query": "遂宁小吃 冲 黄芥末",
+      "refs": [
+        9
+      ],
+      "desc": "萝卜丝拌黄芥末，辣味直冲鼻尖。"
+    },
+    {
+      "cat": 1,
+      "name": "高洞庙 · 高洞尼众禅院",
+      "short": "高洞庙",
+      "body": "高洞庙又叫高洞尼众禅院，在蓬溪县明月镇高洞村。“高洞庙及石刻”列入市级文物保护单位名录。南侧岩壁上有一条浮雕蟠龙，旁边刻了一个“神”字。",
+      "note": "这是蓬溪的古建与石刻支线。入口、道路和开放范围请先向当地核实，勿攀爬、触摸或拓印。",
+      "action": "另留往返时间，在开放区域寻访古建与岩壁石刻。",
+      "area": "蓬溪县 · 明月镇",
+      "key": "高洞寺 高洞丰泽庙 佛教 寺庙 古建筑 文物 神龙 蓬溪 高洞庙及石刻",
+      "query": "蓬溪县明月镇高洞尼众禅院",
+      "refs": [
+        10,
+        11,
+        12
+      ],
+      "desc": "芝溪河畔的古建筑和岩壁石刻。"
+    },
+    {
+      "cat": 2,
+      "name": "观音湖湿地公园",
+      "short": "观音湖湿地公园",
+      "body": "涪江流经遂宁城区，在这里形成观音湖。沿湿地栈道散步，可以近看湖荡、水生植物，远看对岸的城市天际线。",
+      "note": "栈道通行请看现场提示。遇到强降雨或水位变化，避开临水区域。",
+      "action": "沿岸看湿地植物和湖荡，走多远按体力决定。",
+      "area": "市区 · 观音湖畔",
+      "key": "江岸 散步 栈道 亲子 自然 风景",
+      "query": "遂宁市观音湖湿地公园",
+      "refs": [
+        13,
+        0
+      ],
+      "desc": "沿湖岸散步，近看湿地水生植物。"
+    }
+  ],
+  "media": [
+    [
+      "圣莲岛",
+      "遂宁市政府《夏游遂宁》· 岳冰松 摄",
+      "https://www.suining.gov.cn/xinwen/show/da6b6261c570be93282a284e6d098640.html"
+    ],
+    [
+      "广德寺",
+      "遂宁市政府《观音故里-广德寺风景》",
+      "https://www.suining.gov.cn/xinwen/show/dc41715e53534969a9e886a146767451.html"
+    ],
+    [
+      "灵泉寺",
+      "遂宁文旅《灵泉景区》",
+      "https://swglyj.suining.gov.cn/xinwen/show/ed85ad08cdc64b0683b6f22f6d705b1c.html"
+    ],
+    [
+      "荷叶盖罐",
+      "遂宁市政府《夏游遂宁》",
+      "https://www.suining.gov.cn/xinwen/show/da6b6261c570be93282a284e6d098640.html"
+    ],
+    [
+      "街头小吃",
+      "市文旅局《直冲脑门的遂宁小吃“冲”》",
+      "https://swglyj.suining.gov.cn/xinwen/show/e4e3abec38a9d3289d8cfec7b11699de.html"
+    ],
+    [
+      "高洞庙",
+      "蓬溪县政府《高洞尼众禅院》",
+      "https://www.pengxi.gov.cn/xinwen/show/c0723761a5b842ddb54b15011698562e.html"
+    ],
+    [
+      "观音湖",
+      "市文旅局《观音湖生态湿地公园》",
+      "https://swglyj.suining.gov.cn/xinwen/show/7344e7579a0e485fb2a4a5c8ab8bda85.html"
+    ],
+    [
+      "遂宁城景",
+      "遂宁文旅《从口号到流量》",
+      "https://swglyj.suining.gov.cn/xinwen/show/7f52e7643fe86713e81c919426239ef1.html"
+    ],
+    [
+      "荷塘",
+      "遂宁市政府《夏游遂宁》· 岳冰松 摄",
+      "https://www.suining.gov.cn/xinwen/show/da6b6261c570be93282a284e6d098640.html"
+    ],
+    [
+      "灵泉山",
+      "遂宁文旅《灵泉景区》",
+      "https://swglyj.suining.gov.cn/xinwen/show/ed85ad08cdc64b0683b6f22f6d705b1c.html"
+    ],
+    [
+      "宋瓷馆意象",
+      "遂宁市政府《夏游遂宁》",
+      "https://www.suining.gov.cn/xinwen/show/da6b6261c570be93282a284e6d098640.html"
+    ],
+    [
+      "视频 · 江城日出",
+      "市文旅局《遂宁夜景到日出》",
+      "https://swglyj.suining.gov.cn/xinwen/show/ff66f6ba841244d380c2b06f37dc05df.html"
+    ],
+    [
+      "视频 · 灵泉山上",
+      "市文旅局《灵泉寺（无字版）》",
+      "https://swglyj.suining.gov.cn/xinwen/show/d627193ae55128221e385b249763fa9e.html"
+    ],
+    [
+      "视频 · 广德寺",
+      "市文旅局《秋季广德寺》",
+      "https://swglyj.suining.gov.cn/xinwen/show/cfaa3d5b0e05a18d71a6c1f8cf4e619a.html"
+    ],
+    [
+      "视频 · 圣莲岛赏荷",
+      "市文旅局《圣莲岛（无字版）》",
+      "https://swglyj.suining.gov.cn/xinwen/show/064dbaee32b19fbfeaf77a94987bb305.html"
+    ],
+    [
+      "视频 · 遂宁夜色",
+      "市文旅局《遂宁夜景到日出》",
+      "https://swglyj.suining.gov.cn/xinwen/show/ff66f6ba841244d380c2b06f37dc05df.html"
+    ]
+  ]
+}

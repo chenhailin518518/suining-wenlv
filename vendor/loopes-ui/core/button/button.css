@@ -1,0 +1,554 @@
+/* ====== Button 按钮系统 ======
+ * 参考 Element UI 设计标准，优化视觉精致度
+ * =============================== */
+
+.loopes-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px 24px;
+    border: 1px solid var(--loopes-border);
+    border-radius: var(--loopes-radius);
+    font-size: var(--loopes-font-size);
+    font-weight: 600;
+    font-family: var(--loopes-font);
+    line-height: 1.5;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+    user-select: none;
+    outline: none;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    background: var(--loopes-bg);
+    color: var(--loopes-text);
+}
+
+.loopes-btn:hover {
+    border-color: var(--loopes-primary);
+    color: var(--loopes-primary);
+    transform: translateY(-1px);
+    box-shadow: var(--loopes-shadow);
+    text-decoration: none;
+}
+
+.loopes-btn:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.loopes-btn:focus-visible {
+    box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.2);
+}
+
+/* ===== 纯色类型变体 ===== */
+.loopes-btn--primary {
+    background: var(--loopes-primary);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 4px 12px var(--loopes-shadow-color);
+}
+.loopes-btn--primary:hover {
+    background: var(--loopes-primary-hover);
+    color: #fff;
+    border-color: transparent;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px var(--loopes-shadow-color-strong);
+}
+.loopes-btn--primary:active {
+    background: var(--loopes-primary-active);
+}
+
+.loopes-btn--success {
+    background: var(--loopes-success);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+.loopes-btn--success:hover {
+    background: var(--loopes-success-hover);
+    color: #fff;
+    border-color: transparent;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.35);
+}
+.loopes-btn--success:active {
+    background: var(--loopes-success-active);
+}
+
+.loopes-btn--warning {
+    background: var(--loopes-warning);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+}
+.loopes-btn--warning:hover {
+    background: var(--loopes-warning-hover);
+    color: #fff;
+    border-color: transparent;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35);
+}
+.loopes-btn--warning:active {
+    background: var(--loopes-warning-active);
+}
+
+.loopes-btn--error {
+    background: var(--loopes-error);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+.loopes-btn--error:hover {
+    background: var(--loopes-error-hover);
+    color: #fff;
+    border-color: transparent;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(239, 68, 68, 0.35);
+}
+.loopes-btn--error:active {
+    background: var(--loopes-error-active);
+}
+
+.loopes-btn--info {
+    background: var(--loopes-info);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+.loopes-btn--info:hover {
+    background: var(--loopes-info-hover);
+    color: #fff;
+    border-color: transparent;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(59, 130, 246, 0.35);
+}
+.loopes-btn--info:active {
+    background: var(--loopes-info-active);
+}
+
+/* ===== 朴素按钮（plain） ===== */
+.loopes-btn--plain {
+    background: transparent;
+    border-color: var(--loopes-border);
+    color: var(--loopes-text);
+    box-shadow: none;
+}
+.loopes-btn--plain:hover {
+    border-color: var(--loopes-primary);
+    color: var(--loopes-primary);
+    transform: translateY(-1px);
+}
+
+.loopes-btn--plain.loopes-btn--primary {
+    color: var(--loopes-primary);
+    border-color: var(--loopes-primary-light);
+    background: var(--loopes-primary-light);
+}
+.loopes-btn--plain.loopes-btn--primary:hover {
+    background: var(--loopes-primary);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 4px 12px var(--loopes-shadow-color);
+}
+
+.loopes-btn--plain.loopes-btn--success {
+    color: var(--loopes-success);
+    border-color: var(--loopes-success-light);
+    background: var(--loopes-success-light);
+}
+.loopes-btn--plain.loopes-btn--success:hover {
+    background: var(--loopes-success);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.loopes-btn--plain.loopes-btn--warning {
+    color: var(--loopes-warning);
+    border-color: var(--loopes-warning-light);
+    background: var(--loopes-warning-light);
+}
+.loopes-btn--plain.loopes-btn--warning:hover {
+    background: var(--loopes-warning);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+}
+
+.loopes-btn--plain.loopes-btn--error {
+    color: var(--loopes-error);
+    border-color: var(--loopes-error-light);
+    background: var(--loopes-error-light);
+}
+.loopes-btn--plain.loopes-btn--error:hover {
+    background: var(--loopes-error);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+.loopes-btn--plain.loopes-btn--info {
+    color: var(--loopes-info);
+    border-color: var(--loopes-info-light);
+    background: var(--loopes-info-light);
+}
+.loopes-btn--plain.loopes-btn--info:hover {
+    background: var(--loopes-info);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+/* ===== 尺寸 ===== */
+.loopes-btn--sm {
+    padding: 7px 14px;
+    font-size: var(--loopes-font-size-sm);
+    border-radius: var(--loopes-radius-sm);
+    gap: 4px;
+}
+
+.loopes-btn--lg {
+    padding: 14px 30px;
+    font-size: var(--loopes-font-size-lg);
+    border-radius: var(--loopes-radius-lg);
+    gap: 8px;
+}
+
+/* ===== 块级按钮 ===== */
+.loopes-btn--block {
+    display: flex;
+    width: 100%;
+}
+
+/* ===== 圆角按钮（round） ===== */
+.loopes-btn--round {
+    border-radius: var(--loopes-radius-round);
+}
+
+/* ===== 圆形图标按钮（circle） ===== */
+.loopes-btn--circle {
+    padding: 8px;
+    min-width: 36px;
+    min-height: 36px;
+    border-radius: 50%;
+    gap: 0;
+    font-size: 16px;
+}
+.loopes-btn--circle.loopes-btn--sm {
+    padding: 5px;
+    min-width: 28px;
+    min-height: 28px;
+    font-size: 13px;
+}
+.loopes-btn--circle.loopes-btn--lg {
+    padding: 12px;
+    min-width: 48px;
+    min-height: 48px;
+    font-size: 20px;
+}
+
+/* 向后兼容 */
+.loopes-btn--icon {
+    padding: 8px;
+    min-width: 36px;
+    min-height: 36px;
+    border-radius: 50%;
+    gap: 0;
+}
+
+/* ===== 文字按钮（text） ===== */
+.loopes-btn--text {
+    background: transparent;
+    border-color: transparent;
+    color: var(--loopes-primary);
+    box-shadow: none;
+    padding-left: 8px;
+    padding-right: 8px;
+}
+.loopes-btn--text:hover {
+    background: var(--loopes-primary-light);
+    color: var(--loopes-primary-hover);
+    transform: none;
+    box-shadow: none;
+}
+.loopes-btn--text:active {
+    background: var(--loopes-primary-lighter);
+    transform: none;
+}
+
+.loopes-btn--text.loopes-btn--success {
+    color: var(--loopes-success);
+}
+.loopes-btn--text.loopes-btn--success:hover {
+    background: var(--loopes-success-light);
+    color: var(--loopes-success-hover);
+}
+
+.loopes-btn--text.loopes-btn--warning {
+    color: var(--loopes-warning);
+}
+.loopes-btn--text.loopes-btn--warning:hover {
+    background: var(--loopes-warning-light);
+    color: var(--loopes-warning-hover);
+}
+
+.loopes-btn--text.loopes-btn--error {
+    color: var(--loopes-error);
+}
+.loopes-btn--text.loopes-btn--error:hover {
+    background: var(--loopes-error-light);
+    color: var(--loopes-error-hover);
+}
+
+/* ===== 禁用状态 ===== */
+.loopes-btn[disabled],
+.loopes-btn--disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+.loopes-btn--plain[disabled],
+.loopes-btn--plain.loopes-btn--disabled {
+    opacity: 0.4;
+}
+
+/* ===== 按钮组 ===== */
+.loopes-btn-group {
+    display: inline-flex;
+    align-items: center;
+}
+.loopes-btn-group .loopes-btn {
+    border-radius: 0;
+    margin: 0;
+    position: relative;
+}
+.loopes-btn-group .loopes-btn:first-child {
+    border-radius: var(--loopes-radius) 0 0 var(--loopes-radius);
+}
+.loopes-btn-group .loopes-btn:last-child {
+    border-radius: 0 var(--loopes-radius) var(--loopes-radius) 0;
+}
+.loopes-btn-group .loopes-btn + .loopes-btn {
+    margin-left: -1px;
+}
+
+/* ===== 加载状态 ===== */
+.loopes-btn--loading {
+    position: relative;
+    pointer-events: none;
+}
+.loopes-btn--loading .loopes-btn__text {
+    opacity: 0;
+    visibility: hidden;
+}
+.loopes-btn--loading::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border: 2px solid currentColor;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: loopes-btn-spin 0.6s linear infinite;
+}
+
+.loopes-btn--lg.loopes-btn--loading::after {
+    width: 18px;
+    height: 18px;
+    border-width: 2.5px;
+}
+
+.loopes-btn--sm.loopes-btn--loading::after {
+    width: 12px;
+    height: 12px;
+}
+
+@keyframes loopes-btn-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ===== 图标 + 文字 ===== */
+.loopes-btn__icon {
+    font-size: 1.15em;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* ===== 次要/描边按钮（向后兼容） ===== */
+.loopes-btn--secondary {
+    background: var(--loopes-bg);
+    color: var(--loopes-text);
+    border-color: var(--loopes-border);
+}
+.loopes-btn--secondary:hover {
+    border-color: var(--loopes-primary);
+    color: var(--loopes-primary);
+    transform: translateY(-1px);
+    box-shadow: var(--loopes-shadow);
+}
+
+.loopes-btn--outline {
+    background: transparent;
+    color: rgba(255, 255, 255, 0.9);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+.loopes-btn--outline:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border-color: #fff;
+    transform: translateY(-1px);
+}
+
+.loopes-btn--outline-primary {
+    background: transparent;
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.7);
+}
+.loopes-btn--outline-primary:hover {
+    background: var(--loopes-primary-light);
+    color: var(--loopes-primary);
+    border-color: var(--loopes-primary);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== Ghost 按钮（透明+低透明度边框，hover 时显色） ===== */
+.loopes-btn--ghost {
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.35);
+    color: rgba(255, 255, 255, 0.9);
+    box-shadow: none;
+}
+
+.loopes-btn--ghost:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.6);
+    transform: translateY(-1px);
+    box-shadow: none;
+}
+
+.loopes-btn--ghost.loopes-btn--primary {
+    background: transparent;
+    border-color: rgba(var(--loopes-primary-rgb), 0.25);
+    color: var(--loopes-primary);
+}
+
+.loopes-btn--ghost.loopes-btn--primary:hover {
+    background: rgba(var(--loopes-primary-rgb), 0.08);
+    border-color: var(--loopes-primary);
+    color: var(--loopes-primary);
+    box-shadow: none;
+}
+
+.loopes-btn--ghost.loopes-btn--success {
+    background: transparent;
+    border-color: rgba(16, 185, 129, 0.25);
+    color: var(--loopes-success);
+}
+
+.loopes-btn--ghost.loopes-btn--success:hover {
+    background: rgba(16, 185, 129, 0.08);
+    border-color: var(--loopes-success);
+    color: var(--loopes-success);
+}
+
+.loopes-btn--ghost.loopes-btn--warning {
+    background: transparent;
+    border-color: rgba(245, 158, 11, 0.25);
+    color: var(--loopes-warning);
+}
+
+.loopes-btn--ghost.loopes-btn--warning:hover {
+    background: rgba(245, 158, 11, 0.08);
+    border-color: var(--loopes-warning);
+    color: var(--loopes-warning);
+}
+
+.loopes-btn--ghost.loopes-btn--error {
+    background: transparent;
+    border-color: rgba(239, 68, 68, 0.25);
+    color: var(--loopes-error);
+}
+
+.loopes-btn--ghost.loopes-btn--error:hover {
+    background: rgba(239, 68, 68, 0.08);
+    border-color: var(--loopes-error);
+    color: var(--loopes-error);
+}
+
+.loopes-btn--ghost.loopes-btn--info {
+    background: transparent;
+    border-color: rgba(59, 130, 246, 0.25);
+    color: var(--loopes-info);
+}
+
+.loopes-btn--ghost.loopes-btn--info:hover {
+    background: rgba(59, 130, 246, 0.08);
+    border-color: var(--loopes-info);
+    color: var(--loopes-info);
+}
+
+/* ===== Gradient 渐变按钮 ===== */
+.loopes-btn--gradient {
+    border: none;
+    color: #fff;
+    background: var(--loopes-primary-gradient);
+    box-shadow: 0 4px 16px rgba(var(--loopes-primary-rgb), 0.30);
+}
+
+.loopes-btn--gradient:hover {
+    color: #fff;
+    background: var(--loopes-primary-gradient);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(var(--loopes-primary-rgb), 0.40);
+}
+
+.loopes-btn--gradient:active {
+    transform: translateY(0) scale(0.98);
+    box-shadow: 0 2px 8px rgba(var(--loopes-primary-rgb), 0.30);
+}
+
+.loopes-btn--gradient.loopes-btn--success {
+    background: linear-gradient(135deg, #10B981, #34D399);
+    border: none;
+    box-shadow: 0 4px 16px rgba(16, 185, 129, 0.30);
+}
+
+.loopes-btn--gradient.loopes-btn--success:hover {
+    box-shadow: 0 8px 28px rgba(16, 185, 129, 0.40);
+}
+
+.loopes-btn--gradient.loopes-btn--warning {
+    background: linear-gradient(135deg, #F59E0B, #FBBF24);
+    border: none;
+    box-shadow: 0 4px 16px rgba(245, 158, 11, 0.30);
+}
+
+.loopes-btn--gradient.loopes-btn--warning:hover {
+    box-shadow: 0 8px 28px rgba(245, 158, 11, 0.40);
+}
+
+.loopes-btn--gradient.loopes-btn--error {
+    background: linear-gradient(135deg, #EF4444, #F87171);
+    border: none;
+    box-shadow: 0 4px 16px rgba(239, 68, 68, 0.30);
+}
+
+.loopes-btn--gradient.loopes-btn--error:hover {
+    box-shadow: 0 8px 28px rgba(239, 68, 68, 0.40);
+}
+
+.loopes-btn--gradient.loopes-btn--info {
+    background: linear-gradient(135deg, #3B82F6, #60A5FA);
+    border: none;
+    box-shadow: 0 4px 16px rgba(59, 130, 246, 0.30);
+}
+
+.loopes-btn--gradient.loopes-btn--info:hover {
+    box-shadow: 0 8px 28px rgba(59, 130, 246, 0.40);
+}
