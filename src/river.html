@@ -1,23 +1,30 @@
-<section id="river" aria-labelledby="riverTitle" tabindex="-1">
+<section id="river" data-page="五地游图" hidden aria-labelledby="riverTitle" tabindex="-1">
  <div class="wide">
-  <div class="riverHead"><h2 id="riverTitle">涪江两岸<i>遂宁</i></h2>
-   <div id="riverTabs" role="group" aria-label="在游图上预览路线">
-    <button data-river-route="3">双寺寻访</button><button data-river-route="1">一日初见</button><button data-river-route="5">宋瓷与湖岸</button><button data-river-route="-1">我的行程</button>
-   </div>
+  <div class="riverHead">
+   <div><p class="riverKicker">四川 · 遂宁</p><h2 id="riverTitle">五地游图<i aria-hidden="true">遂宁</i></h2></div>
+   <a href="#district">打开分区地图 ↓</a>
+   <div id="riverAreas" class="areaTabs" role="group" aria-label="选择游图地区"></div>
   </div>
+  <div id="riverTabs" role="group" aria-label="在游图上预览路线"></div>
   <div class="riverSpread">
-   <div class="riverMap" role="group" aria-label="点地名看风物，图中连线仅表示游览顺序">
-    <img src="media/river.png" loading="lazy" width="1536" height="1024" alt="青绿山水游览示意图。城西广德寺，河东灵泉寺，圣莲岛在江心。">
-    <svg viewBox="0 0 900 600" aria-hidden="true" class="riverLine"><path id="riverUnder"/><path id="riverPath" pathLength="1"/></svg>
-    <div id="riverPins"></div>
+   <div class="riverBoard">
+    <div id="riverOverview" class="overviewMap" aria-label="遂宁五地示意图"></div>
+    <div class="riverMap" role="group" aria-label="城区手绘示意图，连线表示游览顺序" hidden>
+     <img src="media/river.png" loading="lazy" width="1536" height="1024" alt="青绿山水游览示意图。城西广德寺，河东灵泉寺，圣莲岛在江心。">
+     <svg viewBox="0 0 900 600" aria-hidden="true" class="riverLine"><path id="riverUnder"/><path id="riverPath" pathLength="1"/></svg>
+     <div id="riverPins"></div>
+    </div>
+    <div id="riverStops" class="riverStops" hidden></div>
    </div>
-   <article class="riverLeaf">
-    <div class="riverShot"><img id="riverPhoto" alt="" loading="lazy"><button id="riverPost" title="用这张风物插画做明信片"><svg aria-hidden="true" viewBox="0 0 28 22"><rect x="1" y="2" width="26" height="18" rx="1"/><path d="M1 3l13 10L27 3"/></svg>做明信片</button></div>
+   <aside id="riverOverviewLinks" aria-labelledby="riverOverviewLabel"><h3 id="riverOverviewLabel">按区县看景点</h3><div id="riverOverviewItems"></div></aside>
+   <article class="riverLeaf" hidden>
+    <div class="riverShot imageFrame"><img id="riverPhoto" alt="" loading="lazy"></div>
+    <div class="riverMediaActions"><div id="riverMedia"></div><button id="riverPost" title="用这张插画做明信片"><svg aria-hidden="true" viewBox="0 0 28 22"><rect x="1" y="2" width="26" height="18" rx="1"/><path d="M1 3l13 10L27 3"/></svg>做明信片</button></div>
     <div id="riverCopy" aria-live="polite" aria-atomic="true"><div class="riverMeta"><span id="riverBank"></span><span id="riverTime"></span></div><h3 id="riverName"></h3><p id="riverHint"></p></div>
-    <div class="riverActions"><button id="riverAdd"></button><button id="riverInfo">看详情</button><button id="riverLocate">高德地图 ↗</button></div>
+    <div class="riverActions"><button id="riverAdd"></button><button id="riverInfo">看详情</button><button id="riverLocate">看地图 →</button></div>
    </article>
   </div>
   <div class="riverFoot"><div><div id="riverWay" aria-live="polite"></div><p id="riverNote"></p></div><button id="riverUse"></button></div>
-  <div class="riverCaption"><span>点图中地名看风物。插画仅示意游览顺序，实际道路请查高德。</span><button id="riverCounty">蓬溪另游 · 高洞庙 →</button></div>
+  <div class="riverCaption"><span id="riverCaptionText"></span><button id="riverCounty">查看本区全部景点 →</button></div>
  </div>
 </section>

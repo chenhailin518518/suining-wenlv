@@ -1,7 +1,7 @@
 const hero=$('#intro'),video=$('#heroVideo'),poster=$('#poster'),play=$('#playToggle'),modal=$('#dialog'),cinema=$('#cinema');
 const shots=media.slice(11).map(x=>x[0].replace('视频 · ',''));
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let current=0,wantsPlay=!reduced.matches,visible=true,requestId=0;
+let current=0,wantsPlay=!reduced.matches,visible=false,requestId=0;
 $('#thumbs').innerHTML=shots.map((name,i)=>'<button data-shot="'+i+'" aria-label="'+name+'" title="'+name+'"><img alt="" src="media/'+i+'s.jpg"><i></i></button>').join('');
 $('#clips').innerHTML=shots.map((name,i)=>'<button data-clip="'+i+'"><span><img alt="" loading="lazy" src="media/'+i+'.jpg"><svg aria-hidden="true"><use href="#play"/></svg></span>'+name+'</button>').join('');
 function playIcon(){
@@ -15,7 +15,7 @@ function fallback(){
 function syncVideo(){
  const id=++requestId;
  playIcon();
- if(!visible||document.hidden||modal.open||!wantsPlay){video.pause();return}
+ if(!visible||document.hidden||document.querySelector('dialog[open]')||!wantsPlay||!video.hasAttribute('src')){video.pause();return}
  video.muted=true;
  video.play().catch(err=>{if(requestId===id&&err.name!=='AbortError')fallback()});
 }
@@ -31,7 +31,7 @@ function showShot(n){
  if(!reduced.matches)$('#shotLabel').animate([{opacity:.15,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:500});
  $('.reel i').style.transform='scaleX(0)';
  $('#feedback').hidden=true;
- hero.style.setProperty('--focal',[83,69,46,66,84][current]+'%');
+ hero.style.setProperty('--focal',[92,52,47,38,50][current]+'%');
  hero.style.setProperty('--vertical',current===0||current===4?'45%':'50%');
  poster.src=file+'.jpg';poster.alt=shots[current];
  video.classList.remove('playing');video.setAttribute('aria-label',shots[current]+'，无声');
@@ -48,42 +48,49 @@ $('.prev').onclick=()=>showShot(current-1);$('.next').onclick=()=>showShot(curre
 all('[data-shot]').forEach(el=>el.onclick=()=>showShot(+el.dataset.shot));
 document.addEventListener('visibilitychange',syncVideo);
 reduced.addEventListener('change',e=>{if(e.matches){wantsPlay=false;syncVideo()}});
-const head=$('header'),menu=$('#navToggle');
-function setOpen(open){head.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
-menu.onclick=()=>setOpen(!head.classList.contains('open'));
-document.addEventListener('click',e=>{if(!menu.contains(e.target)&&!e.target.closest('.navSearch'))setOpen(false)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&head.classList.contains('open')){setOpen(false);menu.focus()}});
-head.addEventListener('focusout',e=>{if(e.relatedTarget&&!head.contains(e.relatedTarget))setOpen(false)});
-$('#creditLink').onclick=()=>{$('#credits').open=true};
-const sections=all('nav a').map(el=>[el,$(el.hash)]);
-const bagLink=$('.bag'),mobileNav=matchMedia('(max-width:940px)');
-function onScroll(){
- const docked=mobileNav.matches&&scrollY>35;
- if(docked!==head.classList.contains('tripDocked')){
-  head.classList.toggle('tripDocked',docked);
-  const hadFocus=document.activeElement===bagLink;
-  if(docked)menu.before(bagLink);else $('#explore').before(bagLink);
-  if(hadFocus)bagLink.focus({preventScroll:true});
- }
- head.classList.toggle('scrolled',scrollY>35);
- head.classList.toggle('pastHero',scrollY>=hero.offsetHeight-105);
- const bar=head.offsetHeight,inFrame=hero.getBoundingClientRect().bottom>bar;
- if(inFrame!==visible){visible=inFrame;syncVideo()}
- const active=sections.filter(([,target])=>target.getBoundingClientRect().top<=bar+35).sort((a,b)=>b[1].getBoundingClientRect().top-a[1].getBoundingClientRect().top)[0];
- sections.forEach(([link])=>link.classList.toggle('active',!!active&&link===active[0]));
+const head=$('.siteHeader'),menu=$('#navToggle'),navPanel=$('#navPanel'),searchInput=$('.navSearch input');
+const searchPanel=$('#searchPanel'),searchStatus=$('#searchStatus');
+function setOpen(open,restore=false){
+ if(restore&&navPanel.contains(document.activeElement))menu.focus({preventScroll:true});
+ navPanel.hidden=!open;head.classList.toggle('open',open);menu.setAttribute('aria-expanded',open);
 }
-window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll);
+menu.onclick=()=>setOpen(navPanel.hidden);
+document.addEventListener('click',e=>{
+ if(!navPanel.hidden&&!menu.contains(e.target)&&!navPanel.contains(e.target))setOpen(false,true);
+});
+head.addEventListener('keydown',e=>{if(e.key==='Escape'&&!navPanel.hidden){e.preventDefault();setOpen(false);menu.focus({preventScroll:true})}});
+head.addEventListener('focusout',e=>{if(e.relatedTarget&&!head.contains(e.relatedTarget))setOpen(false)});
+let scrollFrame=0;
+function onScroll(){
+ if(!activePage)return;
+ head.classList.toggle('scrolled',hero.hidden||scrollY>35);
+ head.classList.toggle('pastHero',hero.hidden||scrollY>=hero.offsetHeight-105);
+ const inFrame=!hero.hidden&&hero.getBoundingClientRect().bottom>head.offsetHeight;
+ if(inFrame!==visible){visible=inFrame;if(visible&&!poster.dataset.ready)showShot(0);else syncVideo()}
+}
+function queueScroll(){if(!scrollFrame)scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;onScroll()})}
+window.addEventListener('scroll',queueScroll,{passive:true});window.addEventListener('resize',queueScroll);
+function showSiteDialog(dialog){if(!dialog.open)dialog.showModal();syncVideo()}
+all('dialog.serviceDialog').forEach(dialog=>dialog.addEventListener('close',syncVideo));
 function openDialog(title,mode){
- setOpen(false);$('#title').textContent=title;modal.classList.toggle('movie',mode==='movie');
+ setOpen(false,true);$('#title').textContent=title;modal.classList.toggle('movie',mode==='movie');
+ modal.classList.toggle('searchDialog',mode==='search');searchPanel.hidden=mode!=='search';
+ $('#scenicFull').hidden=mode!=='scenic-photo';modal.classList.toggle('scenicViewer',mode==='scenic-photo');
+ $('#movieInfo').hidden=true;$('#movieInfo').replaceChildren();$('#movieStatus').textContent='';
  $('#lightbox').hidden=mode!=='plate';modal.classList.toggle('photoViewer',mode==='plate');
  $('#post').hidden=mode!=='post';modal.classList.toggle('postViewer',mode==='post');
- $('#guide').hidden=mode!=='guide';$('#matches').hidden=mode!=='search';$('#copyarea').hidden=mode!=='copy';cinema.hidden=mode!=='movie';
- modal.showModal();modal.scrollTop=0;syncVideo();
+ $('#guideImagePanel').hidden=mode!=='guide';$('#copyarea').hidden=mode!=='copy';cinema.hidden=mode!=='movie';
+ showSiteDialog(modal);modal.scrollTop=0;
 }
 $('#close').onclick=()=>modal.close();
+searchInput.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!e.isComposing){e.preventDefault();modal.close()}
+});
 modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}});
 modal.addEventListener('close',()=>{
+ if(modal.open)return;
  if(cinema.hasAttribute('src')){cinema.pause();cinema.removeAttribute('src');cinema.load()}
+ $('#scenicImage').removeAttribute('src');
  syncVideo();
 });
 all('[data-clip]').forEach(el=>el.onclick=()=>{
@@ -92,7 +99,7 @@ all('[data-clip]').forEach(el=>el.onclick=()=>{
  cinema.play().catch(err=>{if(modal.open&&err.name!=='AbortError')$('#title').textContent=shots[i]+' · 请尝试手动播放'});
 });
 function search(input){
- const q=input.trim().toLowerCase();const box=$('#matches');box.replaceChildren();
+ const q=input.trim().toLowerCase(),box=$('#matches');box.replaceChildren();searchInput.value=input.trim();
  function add(kind,title,desc,fn){
   const btn=document.createElement('button'),small=document.createElement('small');
   btn.textContent=title;small.textContent=kind+'　'+desc;btn.append(small);box.append(btn);
@@ -100,12 +107,18 @@ function search(input){
  }
  places.forEach((p,i)=>{if(matchesPlace(i,q))add('地点',p.name,p.area+'　'+p.desc,()=>go(i))});
  titles.forEach((name,i)=>{if([name,dayNames[days[i]],routeStops(i),reasons[i],audiences[i],i===3?'佛寺 寺庙 古刹':'','路线 行程'].join(' ').includes(q))add('路线',name,routeStops(i),()=>viewRoute(i))});
- if(!box.children.length)box.textContent='没有找到相关地点或路线。试试“蓬溪”“双寺”或“宋瓷”。';
- openDialog(q?'搜索结果（'+box.children.length+'）':'全部地点和路线','search');modal.scrollTop=0;
+ if(q&&'ai 导游 自动排程 自动排行程 智能路线 旅行计划'.includes(q))add('栏目','AI 导游','按天数和兴趣排遂宁行程',()=>navigate('#guide'));
+ searchStatus.textContent=box.children.length?'找到 '+box.children.length+' 项'+(q?'相关结果':'地点和路线')+'。':'没有找到相关地点或路线。试试“蓬溪”“双寺”或“宋瓷”。';
+ openDialog('搜索遂宁','search');searchInput.focus({preventScroll:true});
 }
+$('#searchOpen').onclick=()=>{
+ $('#matches').replaceChildren();searchInput.value='';searchStatus.textContent='输入地名、景点名、美食或路线关键词。';
+ openDialog('搜索遂宁','search');searchInput.focus({preventScroll:true});
+};
 all('form[role=search]').forEach(form=>form.onsubmit=e=>{e.preventDefault();search(form.querySelector('input').value)});
 all('.hot button').forEach(el=>el.onclick=()=>search(el.textContent));
 $('#shareTrip').onclick=$('#copy').onclick=async()=>{
+ setOpen(false,true);
  if(!trip.length){jump($('#mine'));LoopesUI.toast.success('请先选择地点',1500);return}
  return copyText(tripText());
 };
@@ -115,11 +128,11 @@ async function copyText(txt){
 };
 // Keep the current frame and playback preference when entering an uncluttered view.
 $('#shotVisit').onclick=()=>current===4?viewRoute(0):go([6,2,1,0][current]);
-function setQuiet(active){
+function setQuiet(active,restore=true){
  document.body.classList.toggle('quiet',active);setOpen(false);
  $('#quiet').setAttribute('aria-pressed',active);$('#quiet span').textContent=active?'退出纯享':'纯享画面';
  if(active)window.scrollTo(0,0);
- $('#quiet').focus({preventScroll:true});onScroll();
+ if(restore)$('#quiet').focus({preventScroll:true});onScroll();
 }
 $('#quiet').onclick=()=>setQuiet(!document.body.classList.contains('quiet'));
 document.addEventListener('keydown',e=>{
@@ -127,5 +140,3 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape')setQuiet(false);
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();showShot(current+(e.key==='ArrowLeft'?-1:1))}
 });
-window.addEventListener('hashchange',()=>{if(document.body.classList.contains('quiet'))setQuiet(false)});
-showShot(0);onScroll();

@@ -1,12 +1,5 @@
 /* The first view belongs to the film. */
-header:not(.scrolled):not(.open) .navSearch,header:not(.pastHero)~main .tools{display:none}
-header:not(.scrolled):not(.open) .navBar{background:linear-gradient(180deg,#092731a3,#10292d55);backdrop-filter:blur(8px);border-bottom:1px solid #fff3}
-header:not(.scrolled):not(.open) .logo svg{color:#ffe5b1}
-header .utility{background:#0e292d;color:#f2efe6}
-header:not(.scrolled):not(.open) .topTrip{background:#0b272cc9;border:1px solid #ffeac261}
-header:not(.scrolled):not(.open) #shareTrip{background:none}
-#headCount{display:inline-block;margin-left:2px;color:#ffdc9b;font-variant-numeric:tabular-nums}
-.scrolled #headCount{display:none}
+header:not(.pastHero)~main .tools{display:none}
 .fadeFrame{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;pointer-events:none}
 .hero:after{background:linear-gradient(180deg,#071e2bc4,transparent 24%,transparent 49%,#071d2559 70%,#06171fdb),radial-gradient(ellipse 52% 32% at 9% 87%,#091d2680,transparent)}
 .filmPlace{display:flex;align-items:center;gap:11px;margin:0 0 15px 7px;color:#fff6d6;letter-spacing:.23em;font:600 17px/1.55 var(--song);text-shadow:0 2px 7px #061823}
@@ -24,10 +17,6 @@ header:not(.scrolled):not(.open) #shareTrip{background:none}
 #intro .explore span{display:inline-block;color:#ffdda6;transition:translate .3s}
 #intro .explore:hover span{translate:0 5px}
 @media(min-width:941px){
- header:not(.scrolled)~main .bag{display:none}
- header:not(.scrolled) .navBar .inner{gap:clamp(9px,1vw,26px)}
- header:not(.scrolled) #nav{flex:1;justify-content:space-evenly}
- header:not(.scrolled) .topTrip{display:block}
  .hero .next{right:1.65%}
 }
 @media(min-width:1101px) and (min-height:550px){
@@ -38,7 +27,7 @@ header:not(.scrolled):not(.open) #shareTrip{background:none}
  #intro .explore{bottom:3%;font-size:17px;padding:5px 8px;display:flex;align-items:center;flex-direction:column;line-height:1.6}
  .quiet #intro .explore{display:none}
 }
-@media(max-width:1100px){.filmPlace{font-size:16px;margin-bottom:8px}.filmPlace svg{width:29px}#headCount{display:none}}
+@media(max-width:1100px){.filmPlace{font-size:16px;margin-bottom:8px}.filmPlace svg{width:29px}}
 @media(max-width:740px){
  .hero:after{background:linear-gradient(180deg,#081f28a8,transparent 26%,transparent 37%,#0218294f 58%,#061823ea),radial-gradient(ellipse 82% 27% at 11% 64%,#0718288a,transparent)}
  .filmPlace{font-size:15px;margin:0 0 6px 3px;letter-spacing:.14em;gap:8px}

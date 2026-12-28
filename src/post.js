@@ -1,6 +1,6 @@
 // Render the postcard locally, including the original credit. Ignore out-of-date image loads.
 const openPost=(()=>{
- const select=$('#postPlace'),input=$('#postText'),link=$('#postSave'),preview=$('#postView'),status=$('#postStatus');
+ const assets=/*CARD_IMAGES*/{},select=$('#postPlace'),input=$('#postText'),link=$('#postSave'),preview=$('#postView'),status=$('#postStatus');
  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');canvas.width=1620;canvas.height=1080;
  const titles=['广德寺','灵泉寺','灵泉山','观音湖','圣莲岛','荷花','宋瓷','宋瓷博物馆','遂宁小吃'];
  let ticket=0,timer,objectUrl='',loaded,loadedKey='';
@@ -27,7 +27,7 @@ const openPost=(()=>{
   const lines=[''];ctx.font='44px KaiTi,"SimSun",serif';
   for(const ch of msg){const j=lines.length-1;if(j===0&&ctx.measureText(lines[j]+ch).width>730)lines.push(ch);else lines[j]+=ch}
   lines.forEach((s,i)=>print(s,587,lines.length===1?913:876+65*i,'44px KaiTi,"SimSun",serif',ink,730));
-  print('慢游遂宁　 /　城市风物插画',588,1005,'25px '+font,'#53584c',755);
+  print('示意插画  /  慢游遂宁',588,1005,'25px '+font,'#53584c',755);
   ctx.save();ctx.translate(1462,916);ctx.rotate(-.21);ctx.strokeStyle=red;ctx.lineWidth=3.4;ctx.globalAlpha=.88;
   for(const r of [99,91]){ctx.beginPath();ctx.arc(0,0,r,0,2*Math.PI);ctx.stroke()}
   ctx.beginPath();for(const y of [-27,31]){ctx.moveTo(-87,y);ctx.lineTo(87,y)}ctx.stroke();
@@ -37,7 +37,7 @@ const openPost=(()=>{
   const page=+select.value,p=plates[page],key=p[4]||'p'+p[0];
   try{
    if(loadedKey!==key){
-    const img=new Image();img.src=await printable(key);
+    const img=new Image();img.src='data:image/jpeg;base64,'+assets[key];
     await Promise.all([img.decode(),document.fonts.load('100px SuiningBrush','慢游遂宁')]);
     if(ticket!==id)return;loaded=img;loadedKey=key;
    }
@@ -45,9 +45,9 @@ const openPost=(()=>{
    const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
    if(ticket!==id)return;if(!blob)throw Error();reset();objectUrl=URL.createObjectURL(blob);
    link.href=objectUrl;link.download='慢游遂宁-'+titles[page]+'-明信片.png';link.removeAttribute('aria-disabled');
-   preview.alt='明信片 · '+p[2]+'。'+(input.value.trim()||input.placeholder)+' · 慢游遂宁城市风物插画';preview.src=objectUrl;
+   preview.alt='明信片 · '+p[2]+'。'+(input.value.trim()||input.placeholder)+' 示意插画';preview.src=objectUrl;
    status.textContent='仅在本机制作，留言不上传。';
-  }catch{if(ticket===id){reset();status.textContent='这幅画暂时无法排版，请换一张再试。'}}
+  }catch{if(ticket===id){reset();status.textContent='这张插画暂时无法排版，请换一张再试。'}}
  }
  function update(delay=0){
   const id=++ticket;clearTimeout(timer);link.removeAttribute('href');link.setAttribute('aria-disabled','true');

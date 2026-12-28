@@ -1,0 +1,49 @@
+.guideEntry{display:inline-flex;align-items:center;gap:.7em;min-height:44px;padding:.5em .95em;border:1px solid #507768;border-radius:5px;color:#164639;background:#f2f7ed;font-size:1rem;font-weight:650;text-decoration:none}
+.guideEntry:hover{background:#deebd6}
+.quickIntro .guideEntry{margin-top:5px}
+#plan .guideEntry{margin-bottom:clamp(16px,2vw,30px)}
+.guideHero{color:#fff;background:#123d3e}
+#guide:not([hidden]) .guideHero{background:linear-gradient(90deg,#0b302d 5%,#103e3bea 32%,#103e3b74 65%,#103e3b30),url(media/0.jpg) 50% 49%/cover}
+.guideHeroInner{display:flex;align-items:end;justify-content:space-between;gap:20px;min-height:clamp(260px,28vw,430px);padding-block:clamp(36px,4vw,68px)}
+.guideKicker{color:#f3dbab;font-weight:700;letter-spacing:.09em}
+#guideHeading{color:#fff;font-family:var(--serif,"STSong","Noto Serif CJK SC",serif);font-size:clamp(2.8rem,6.4vw,6.25rem);font-weight:650;line-height:1.15;margin:.12em 0 .18em}
+.guideHeroInner div>p:last-child{color:#f3f5e9;font-size:clamp(1rem,1.55vw,1.35rem);line-height:1.6}
+.guideCaption{display:flex;align-items:center;gap:6px;white-space:nowrap;padding:6px 12px;background:#0c302ddd;color:#fff7e4;border-radius:4px;font-size:.85rem}
+.guideCaption svg{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:1.6}
+.guideBody{padding-block:clamp(30px,4vw,64px) var(--section-space);color:#203d34}
+#guideForm,#guideSaveDialog form{display:block;padding:0;border-radius:0;box-shadow:none}
+#guideForm button,#guideSaveDialog button{font-size:1rem}
+#guideSaveDialog h3{margin:0 0 .5em}
+#guideForm h3,#guideResult h3{font-family:var(--serif,"STSong",serif);font-size:clamp(1.65rem,2.7vw,2.7rem);line-height:1.25;margin-block:0 .65em;color:#153d34}
+.guideOptions{border:0;min-width:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.8vw,28px)}
+.guideOptions label{display:grid;gap:7px;min-width:0;font-weight:660}
+.guideOptions select{width:100%;min-height:48px;margin:0;font-size:1rem;background:#fffdf7;color:#183a30;border:1px solid #8fa697;border-radius:5px;padding:9px 10px;font-weight:500}
+.guideActions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-block:clamp(19px,2.4vw,34px) 10px}
+#guideLocal,#guideSaveDialog .plain{padding:8px 14px}
+#guide button{min-height:44px}
+#guideForm .loopes-btn--primary,#guideSave,#guideSaveConfirm{background:#174c3f;color:#fff;border-color:#174c3f}
+:is(#guideForm .loopes-btn--primary,#guideSave,#guideSaveConfirm):hover:enabled{background:#286651}
+.guideHelp{font-size:.94rem;line-height:1.65;color:#425b50}
+#guideStatus:not(:empty){margin-top:.35em;font-weight:650}
+#guideResult{margin-top:clamp(36px,5vw,76px);border-top:1px solid #aebdaf;padding-top:clamp(23px,3vw,46px);scroll-margin-top:15px}
+.guideResultHead{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+#guideSource{display:inline-block;border-radius:4px;background:#e1eddb;color:#1e4c37;font-size:.86rem;font-weight:700;padding:4px 10px;margin-bottom:8px}
+#guideResult h3{margin:0 0 .28em}
+#guideSummary{line-height:1.6}
+.guideDay{display:grid;grid-template-columns:minmax(0,10rem) minmax(0,1fr);gap:clamp(16px,2.6vw,42px);padding-block:clamp(21px,2.7vw,36px);border-top:1px solid #c7d2c4}
+.guideDay h4{font-size:1.45rem;line-height:1.2;color:#153d34;margin:4px 0 0}
+.guideDay h4 small{display:block;margin-bottom:8px;font-size:.87rem;font-weight:620;color:#5a6856}
+.guideStops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px);list-style:none;margin:0;padding:0}
+.guideStop{min-width:0;background:#fffdf6;border:1px solid #c7d2c4;border-radius:6px;overflow:hidden}
+.guideStopMedia{position:relative;aspect-ratio:16/8;overflow:hidden;background:#dbe7db}
+.guideStopMedia img{width:100%;height:100%;object-fit:cover}
+.guideStopMedia .placeIndex{position:absolute;inset:0}
+.guideStopCopy{padding:clamp(12px,1.6vw,22px);display:grid;gap:8px;line-height:1.6}
+.guideStopCopy small{font-size:.8rem;color:#536d57}
+.guideStopCopy h5{font-size:1.16rem;margin:0;color:#183e35}
+.guideStopCopy button,.guideDayTitle button{justify-self:start;color:#18523f;font-weight:670}
+.guideDayTitle button{margin-top:5px}
+#guideResult>.guideHelp{border-top:1px solid #c7d2c4;padding-top:18px}
+.largeType .guideOptions select,.largeType .guideStopCopy button,.largeType .guideHelp{font-size:1.1rem}
+@media(max-width:850px){.guideOptions{grid-template-columns:repeat(2,minmax(0,1fr))}.guideDay{grid-template-columns:1fr;gap:14px}.guideDay h4 small{display:inline;margin-inline-end:9px}}
+@media(max-width:560px){.guideHeroInner{display:grid;align-content:end;justify-content:initial;min-height:245px}.guideCaption{justify-self:start}.guideStops,.guideOptions{grid-template-columns:1fr}.guideResultHead{align-items:start}}

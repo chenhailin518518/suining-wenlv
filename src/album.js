@@ -26,10 +26,10 @@ function swipePhotos(el,changePhoto){
  el.addEventListener('click',e=>{if(e.sourceCapabilities?.firesTouchEvents&&performance.now()<suppress){e.stopImmediatePropagation();e.preventDefault()}},true);
 }
 swipePhotos(hero,d=>showShot(current+d));
-// Photo index, destination index and field notes. The album links to the source pages for real photographs.
+// Photo index, destination index and field notes. Smaller village image stays at its native size in the guide.
 const plates=[
  [1,1,'卧龙山麓的屋脊','从高处看广德寺，先找出屋脊排成的中轴。进了山门，沿着这条线去看圣旨坊和碑亭。'],
- [2,2,'灵泉山上的观音阁','从城西过江，换到灵泉山看另一座寺院。沿石阶上行，古柏之间可以望见观音阁。'],
+ [2,2,'灵泉山上的暮色','从城西过江，换到灵泉山看另一座寺院。沿石阶上行，古柏之间可以望见观音阁。'],
  [9,2,'从山脚往上走','灵泉寺的路随着山势抬升。想慢慢看古柏和楼阁，可以把这一站的停留时间留长一些。','hill'],
  [6,6,'观音湖畔','把目光从山上移回水边。沿湿地公园的步道走一段，看江岸的树影和远处的城。'],
  [0,0,'江心的圣莲岛','从岸上看，圣莲岛是涪江里的一片绿。到了岛上，沿荷塘慢走，才看得清一片片荷叶。'],
@@ -52,11 +52,11 @@ function paintPlate(n,large=false){
  const img=$('#platePhoto');img.src=src;img.alt=name;
  $('#seePlate').setAttribute('aria-label','看大图，'+name);$('#folioNumber').textContent=num+' / '+total;
  $('#plateTitle').textContent=title;$('#plateCaption').textContent=caption;
- $('#plateCredit').innerHTML=anchor(source,'看实景 · '+credit);$('#visitPlate').textContent='去看'+places[place].short+' →';
+ $('#plateCredit').innerHTML=anchor(source,credit);$('#visitPlate').textContent='去看'+places[place].short+' →';
  all('#plateIndex button').forEach((b,i)=>b.setAttribute('aria-pressed',i===platePage));
 
  if(large){resetZoom();
-  fullPlate.src=src;fullPlate.alt=name;$('#fullCredit').innerHTML=anchor(source,'看实景 · '+credit);
+  fullPlate.src=src;fullPlate.alt=name;$('#fullCredit').innerHTML=anchor(source,credit);
   $('#fullIndex').textContent=num+' / '+total;$('#title').textContent=title;
  }
  if(!reduced.matches){
@@ -106,7 +106,7 @@ fullPlate.addEventListener('load',fitPhoto);window.addEventListener('resize',fit
 modal.addEventListener('close',resetZoom);
 enlarge.onclick=()=>{
  if(photoPort.classList.contains('zoomed')){resetZoom();return}
- photoPort.classList.add('zoomed');enlarge.textContent='还原画幅';enlarge.setAttribute('aria-pressed','true');fitPhoto();photoPort.focus({preventScroll:true});
+ photoPort.classList.add('zoomed');enlarge.textContent='还原照片';enlarge.setAttribute('aria-pressed','true');fitPhoto();photoPort.focus({preventScroll:true});
 };
 photoPort.addEventListener('pointerdown',e=>{
  if(e.pointerType!=='mouse'||e.button!==0||!photoPort.classList.contains('zoomed'))return;

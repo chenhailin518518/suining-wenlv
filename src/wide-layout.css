@@ -1,0 +1,156 @@
+/* Shared margins for the full-width sections. Text columns stay at a readable measure. */
+:root{--page-gutter:clamp(16px,3.4vw,64px);--page-width:1800px;--section-space:clamp(40px,5vw,96px)}
+.wide,#river .wide{width:min(var(--page-width),calc(100% - 2 * var(--page-gutter)))}
+@media(min-width:741px){.siteHeader .inner{width:min(var(--page-width),calc(100% - 2 * var(--page-gutter)))}}
+.tools{display:none}
+#tips .wide{max-width:1000px}
+#culture .bankText{max-width:39rem}
+#visit>.pad,#plan>.pad{padding-bottom:var(--section-space)}
+#visit,#plan{--edge:var(--page-gutter)}
+#visit:before,#plan:before{opacity:.4}
+.banner p{max-width:39rem}
+.spotText p,.routeText p,.routeText details{max-width:68ch}
+.routeCard{column-gap:clamp(18px,3vw,56px)}
+#film .wide{padding-block:var(--section-space)}
+#film .line{margin-bottom:clamp(14px,2vw,34px)}
+#film :is(#clips,#districtFilms){gap:clamp(12px,1.6vw,30px)}
+.reelHeading{margin-top:clamp(29px,3.6vw,65px)}
+@media(min-width:941px){
+ #atlas{grid-template-columns:minmax(0,1.85fr) minmax(320px,1fr);gap:clamp(20px,2.8vw,50px)}
+ .mapFrame{height:clamp(495px,38vw,685px)}
+ .mapPanel{padding:clamp(18px,2vw,34px)}
+}
+
+/* The illustrated map and the photographs have their own space and controls. */
+#river{background:#f7f3e7}
+#river:before{background:linear-gradient(180deg,#f9f6ed 1%,#f9f6ed 25%,#f9f6ede6 70%,#f9f6edb8),url(media/ink.png) center bottom/cover no-repeat}
+#river .wide{padding-block:clamp(24px,2.4vw,44px) var(--section-space)}
+.riverHead{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title maplink" "areas areas";padding-bottom:0;margin-bottom:clamp(15px,1.6vw,29px);gap:clamp(12px,1.55vw,24px)}
+.riverHead>div:first-child{grid-area:title}
+.riverHead>a{grid-area:maplink;justify-self:end}
+#riverTitle{font-size:clamp(44px,4.1vw,74px);line-height:1.12}
+.riverKicker{margin-bottom:7px}
+.riverHead>a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+.areaTabs{grid-area:areas;gap:8px;margin:0}
+.areaTabs button{min-height:44px;padding:7px clamp(11px,1.15vw,21px);background:#fffdf6;border-color:#b5c3b4;border-radius:5px}
+#riverTabs:not([hidden]){gap:6px clamp(16px,2vw,34px);margin-bottom:clamp(14px,1.4vw,24px)}
+.riverSpread{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(0,1fr);gap:clamp(22px,2.9vw,54px);align-items:start}
+.riverMap,.overviewMap{outline:none;border-radius:7px;box-shadow:0 10px 28px #25382713}
+.riverMap>img{border-radius:inherit}
+.overviewMap{background:radial-gradient(ellipse at 47% 31%,#f6f2e2,#e8eadb);border-color:#b9c6b3}
+.overviewMap [data-sketch-area]{border-radius:5px}
+#riverOverviewLinks{min-width:0;margin:0}
+#riverOverviewLabel{margin:0 0 13px;font-size:clamp(1.18rem,1.6vw,1.6rem)}
+#riverOverviewItems{gap:clamp(9px,1vw,16px)}
+#riverOverviewItems button{grid-template-columns:minmax(72px,28%) minmax(0,1fr) auto;gap:clamp(10px,1.2vw,21px);padding:7px clamp(12px,1.4vw,24px) 7px 7px;min-height:59px;background:#fffdf6;border-color:#c8cdbc;border-radius:6px}
+#riverOverviewItems img{aspect-ratio:2.15;border-radius:3px}
+#riverOverviewItems strong{font-size:1.08em}
+.riverLeaf{margin:0;display:flex;gap:12px;align-items:stretch;padding:clamp(12px,1.4vw,25px);background:#fffdf6;border:1px solid #d4d6c6;border-radius:8px}
+.riverShot.imageFrame{grid-area:auto;width:100%;height:auto;min-height:0;aspect-ratio:1.9;border-radius:5px;background:#e5e9dc}
+#riverPhoto{position:static;display:block}
+.riverMediaActions,#riverMedia{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px}
+.riverMediaActions{justify-content:space-between;padding-bottom:9px;border-bottom:1px solid #dddfd1}
+#riverMedia .placeFilm,#riverMedia .photoEntry,#riverPost{position:static;inset:auto;width:auto;min-width:44px;height:auto;min-height:44px;display:inline-flex;gap:6px;padding:0 4px;border:0;border-radius:4px;background:transparent;color:#25534b;font:600 .94rem/1.3 var(--loopes-font)}
+#riverMedia .photoEntry{padding-inline:4px}
+#riverMedia :is(.placeFilm,.photoEntry):hover,#riverPost:hover{color:#873621;background:#efe9d9}
+#riverMedia :is(.placeFilm,.photoEntry) svg,#riverPost svg{display:block;width:18px;height:18px}
+#riverCopy{display:block}
+.riverMeta{display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;font-size:.95rem;color:#665a42}
+#riverName,.largeType #riverName{font-size:clamp(34px,3.2vw,61px);margin:7px 0 8px;text-wrap:balance}
+#riverHint{min-height:0;max-width:45ch;line-height:1.75}
+.riverActions{margin:3px 0 0;justify-content:flex-start;gap:6px clamp(12px,1.4vw,25px)}
+.riverActions button,#riverCounty{min-height:44px}
+.riverFoot{margin-top:clamp(22px,2.6vw,44px);padding-block:clamp(12px,1.35vw,24px);border-color:#bdc6b1}
+.riverFoot>div{flex-basis:min(100%,440px)}
+.riverCaption{margin-top:12px}
+.riverSpread:has(.riverStops:not([hidden])) .riverBoard{align-self:start}
+.riverStops{border-color:#c8cdbc;background:#fffdf6;border-radius:7px;overflow:hidden}
+.riverStopsHead{background:#edf0e5;border-color:#c8cdbc;padding:clamp(14px,1.8vw,28px)}
+.riverStops ol{max-height:clamp(360px,43vw,670px)}
+.riverStops li button{gap:clamp(13px,1.6vw,28px);padding:clamp(9px,1.1vw,17px);grid-template-columns:minmax(74px,22%) minmax(0,1fr) auto;overflow-wrap:anywhere}
+.riverStops li img{aspect-ratio:1.95;border-radius:3px}
+.riverStops li strong{font-size:clamp(1rem,1.4vw,1.35rem)}
+@media(min-width:1280px){
+ .riverHead{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title maplink" "title areas";gap:6px 28px}
+ .riverHead>a{min-height:40px}
+ .areaTabs{justify-content:flex-end}
+}
+@media(max-width:940px){
+ .riverSpread{grid-template-columns:minmax(0,1fr);gap:22px}
+}
+@media(min-width:741px) and (max-width:940px){
+ #riverOverviewItems{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .riverLeaf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 22px;align-items:start}
+ .riverShot.imageFrame{grid-area:1/1/3/2;align-self:center}
+ .riverMediaActions{grid-area:3/1;padding-bottom:0;border:0}
+ #riverCopy{grid-area:1/2/3/3}
+ .riverActions{grid-area:3/2}
+}
+@media(max-width:740px){
+ #river .wide{padding-top:23px}
+ .riverHead{column-gap:10px}
+ .riverHead>a{font-size:.85rem}
+ #riverTitle,.largeType #riverTitle{font-size:clamp(35px,8.8vw,51px)}
+ #riverTitle i{margin-left:8px}
+ .areaTabs{gap:6px}
+ .areaTabs button{padding-inline:9px}
+ #riverOverviewItems button{grid-template-columns:minmax(68px,23%) minmax(0,1fr) auto}
+ .riverShot.imageFrame{aspect-ratio:1.68}
+ #riverHint{font-size:var(--reading)}
+}
+
+/* The homepage and each destination share the same wide header and margins. */
+main{min-height:calc(100svh - 90px)}
+#pageTrail{padding-top:var(--bar);background:#f7f3e7;border-bottom:1px solid #dbd9c9;color:#2b5148}
+#pageTrail .wide{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;min-height:47px;font-size:.9rem}
+#pageTrail a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+#pageName{font-weight:650}
+main :is(h1,h2)[tabindex="-1"]:focus-visible{outline-offset:5px}
+.pagePad{padding-block:clamp(24px,3vw,56px) var(--section-space)}
+.pagePad>h2{color:#163f42;font-size:clamp(34px,4vw,60px);margin-bottom:clamp(16px,2.2vw,32px)}
+#district,#mine,#credits{padding:0;background:#f7f3e7}
+#mine .itinerary{padding:clamp(14px,3vw,45px);border:1px solid #c9b894;border-radius:7px;background:linear-gradient(#fffcf1d9,#fffcf1f7 160px),url(media/ink.png) center/cover}
+#mine #routeTitle{margin:0 0 12px}
+#credits .wide{max-width:1000px}
+#credits :is(p,h3){margin-block:12px}
+#credits a{text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+#credits pre{padding:14px;background:#efeadc;border:1px solid #d9ceb7}
+.footerLinks{display:flex;gap:5px 22px;flex-wrap:wrap}
+#explore{padding-block:clamp(27px,4.3vw,80px)}
+.quickIntro{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:3px 16px;margin-bottom:clamp(14px,1.9vw,27px)}
+.quickIntro h2{font-size:clamp(25px,3vw,44px)}
+.quickIntro p{color:#e1e6d9}
+#explore .quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.2vw,20px)}
+#explore .quick a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 12px;align-content:center;justify-content:stretch;min-height:82px;padding:10px clamp(9px,1.45vw,24px);border:1px solid #e7d4a34e;border-radius:5px;background:#051f28a8;white-space:normal}
+#explore .quick a:hover{background:#22474b}
+#explore .quick svg{margin:0}
+#explore .quick span{text-align:left;line-height:1.35}
+@media(max-width:740px){
+ #explore .quick{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #explore .quick a{min-height:72px;column-gap:8px}
+ .quickIntro p{font-size:.9rem}
+ footer{padding-bottom:33px}
+}
+@media(max-width:365px){#explore .quick svg{width:19px;height:19px}#explore .quick span{font-size:.8rem}}
+
+#eat{background:#f8f4eb;color:#213c37}
+.foodBanner{background:#18342e;color:#fff9ec;position:relative;isolation:isolate}
+.foodBanner:before{content:'';position:absolute;inset:0 0 0 34%;z-index:-1;background:linear-gradient(90deg,#18342e,#18342e19 64%,#12271f30),url(media/p4.jpg) center 51%/cover no-repeat}
+.foodBanner .wide{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:clamp(218px,23vw,380px);padding-block:clamp(28px,5vw,64px)}
+.foodBanner small{display:block;color:#f1d5a5;letter-spacing:.14em;font-weight:650}
+.foodBanner h2{margin:7px 0 10px}
+.foodBanner p{max-width:26em;text-wrap:pretty;line-height:1.7;color:#fff9ec}
+.foodContent{padding-block:clamp(23px,3.5vw,56px) var(--section-space)}
+.foodTools{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;margin-bottom:clamp(19px,2.5vw,38px);padding-bottom:clamp(14px,1.6vw,24px);border-bottom:1px solid #d6cbbb}
+#foodRegions{display:flex;flex-wrap:wrap;gap:7px}
+#foodRegions button{min-height:44px;padding:6px clamp(11px,1.4vw,22px);border:1px solid #b3b9a8;border-radius:4px;background:#fffdf6;color:#234239;font-weight:650;font-size:.95rem}
+#foodRegions button:hover{border-color:#234239;background:#eaece2}
+#foodRegions button[aria-pressed=true]{border-color:#21473a;background:#21473a;color:#fffdf6}
+#foodCount,.foodNote{color:#505b53}
+.foodNote{margin-top:clamp(26px,4vw,58px);font-size:.94rem}
+.catalogueGrid .spot .photo{border-radius:4px}
+.catalogueGrid .buttons button{min-height:44px}
+.catalogueGrid .buttons :is([data-food],[data-place]){font-weight:700}
+#place{margin:0 0 clamp(22px,3vw,40px)}
+#eat #motif img{object-fit:contain;background:#f0eadc}
+@media(max-width:740px){.foodBanner:before{inset:0;background-image:linear-gradient(90deg,#172b24f0,#172b2470),url(media/p4.jpg);background-position:center,center 52%}.foodBanner p{max-width:18em}.foodTools{row-gap:9px}}

@@ -42,3 +42,27 @@
 @media(max-width:940px){#atlas{grid-template-columns:100%;gap:12px;margin-bottom:14px}.mapFrame{height:clamp(288px,44svh,430px)}.mapPanel{padding:20px}.mapRow [data-pin]{gap:12px}.mapRow small{margin-left:5px}}
 @media(max-width:480px){#atlas{gap:10px}.mapPanel{padding:15px}.mapPaper{padding:7px}.mapFrame{height:clamp(275px,38svh,380px)}#mapRegions{gap:5px;margin:8px 0 5px;padding-top:9px}#mapRegions button{font-size:12px;padding:4px 10px}#mapHeading{font-size:20px}.mapRow [data-pin]{gap:8px}.mapRow small{margin-left:0}.mapActions button{padding:6px 10px}.legend{gap:12px;margin:0}.poiLabel{font-size:11px;gap:3px;padding:2px 5px 2px 2px}.poiLabel i{width:16px;line-height:16px;font-size:11px}#district #mapStatus{font-size:11px}.mapPanel .line{gap:6px}#spotName{font-size:15px}}
 @media(max-width:375px){.mapRow small{display:none}.mapPanel{padding:12px}#mapRegions button,.mapActions button{padding-inline:7px}.mapActions{gap:5px}#spotInfo .line{flex-wrap:wrap}#mapHeading{font-size:18px}.mapActions strong{margin:0}}
+#mapCover{background:#f8f2e4;color:#284b42;padding:0;grid-template-rows:minmax(0,1fr) auto;place-items:stretch}
+#mapSketch{width:100%;height:auto;max-height:100%;align-self:center;border:0}
+#mapSketch svg{width:100%;height:100%}
+.mapLaunch{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fffaf1;padding:8px 12px;border-top:1px solid #cbbc96;text-align:left}
+#district #mapLoad{color:#354f45;font-size:.85rem;margin:0;line-height:1.45}
+#retryMap{background:#174e45;color:white;padding:8px 12px;min-height:40px;flex:none}
+#retryMap:disabled{opacity:.7}#mapCover[hidden],#spotGuide[hidden],#spotInfo[hidden],#near[hidden]{display:none}
+#spotRows{max-height:282px;overflow:auto;scrollbar-gutter:stable;overscroll-behavior:contain}
+.mapAreaList{display:grid;gap:6px}.mapAreaList button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid #ded7c5;background:#fffcf2;padding:6px 10px;min-height:43px;color:#185148;border-radius:3px;text-align:left}.mapAreaList button:hover{border-color:#185148}.mapAreaList button span{font-size:.86rem;color:#62583e;white-space:nowrap}
+#district #spotGuide p{margin:10px 0;line-height:1.55}#mapDrive{margin-bottom:9px}
+.poiLabel.areaPoi{background:#fffbed;border-radius:3px;padding:3px 9px;margin:0;color:#145049}.poiLabel.areaPoi:after{display:none}
+@media(max-width:480px){.mapLaunch{padding:6px 7px;gap:5px}#district #mapLoad{font-size:.74rem}#retryMap{font-size:.78rem;padding:6px 9px}#mapRegions button{min-height:42px}#spotRows{max-height:230px}}
+
+/* Keep the map control labels readable when pointer and selection states overlap. */
+#mapRegions button:hover{background:#e6ebdf;color:#234a43}
+#mapRegions button[aria-pressed=true]{background:var(--rust);color:#fff}
+#mapDrive.loopes-btn{background:#174e45;color:#fff;box-shadow:none}
+#mapDrive.loopes-btn:hover:not(:disabled){background:#236459}
+#mapFit:disabled{opacity:.55}
+@media(max-width:740px){
+ .mapRow [data-pin]{display:grid;grid-template-columns:21px minmax(0,1fr);align-items:center;flex-wrap:nowrap;min-width:0}
+ .mapRow [data-pin] b{overflow-wrap:anywhere;line-height:1.3;padding-block:5px}
+ .mapDetails{flex:none}
+}

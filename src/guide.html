@@ -1,0 +1,30 @@
+<section id="guide" data-page="AI 导游" hidden aria-labelledby="guideHeading">
+ <div class="guideHero"><div class="wide guideHeroInner">
+  <div><p class="guideKicker">慢游遂宁 · 五地出行</p><h2 id="guideHeading">AI 导游</h2><p>选好天数和兴趣，看看每天去哪一站。</p></div>
+  <p class="guideCaption"><svg aria-hidden="true"><use href="#map-pin"/></svg> 涪江 · 遂宁</p>
+ </div></div>
+ <div class="wide guideBody">
+  <form id="guideForm" aria-labelledby="guideFormTitle" aria-describedby="guidePrivacy">
+   <h3 id="guideFormTitle">这次怎么游？</h3>
+   <fieldset id="guideOptions" class="guideOptions" aria-label="旅行偏好">
+    <label>天数<select name="days"><option value="1">1 天</option><option value="2" selected>2 天</option><option value="3">3 天</option></select></label>
+    <label>目的地<select name="area"><option value="0">全市推荐</option></select></label>
+    <label>想看什么<select name="interest"></select></label>
+    <label>出游节奏<select name="pace"><option value="easy" selected>轻松 · 少排几站</option><option value="regular">常规 · 多逛几站</option></select></label>
+   </fieldset>
+   <div class="guideActions"><button id="guideGenerate" type="submit" class="loopes-btn loopes-btn--primary">生成本地推荐</button><button id="guideLocal" type="button" class="plain" hidden>用本地推荐</button></div>
+   <p id="guidePrivacy" class="guideHelp">本地推荐可离线使用。</p>
+   <p id="guideStatus" class="guideHelp" role="status"></p>
+  </form>
+  <section id="guideResult" aria-labelledby="guideResultTitle" hidden>
+   <div class="guideResultHead"><div><span id="guideSource"></span><h3 id="guideResultTitle" tabindex="-1"></h3><p id="guideSummary"></p></div><button type="button" id="guideSave" class="loopes-btn loopes-btn--primary">保存到我的行程</button></div>
+   <div id="guideDays"></div>
+   <p class="guideHelp">路线为参考顺序。出发前请核实交通、开放时间和预约。美食推荐的门店和供应请自行确认。</p>
+  </section>
+ </div>
+ <dialog id="guideSaveDialog" class="serviceDialog" aria-labelledby="guideSaveTitle">
+  <form method="dialog"><h3 id="guideSaveTitle">保存这份行程？</h3><p id="guideSaveNote"></p>
+   <div class="serviceActions"><button value="cancel" class="plain" autofocus>继续预览</button><button id="guideSaveConfirm" class="loopes-btn loopes-btn--primary" value="save">确认保存</button></div>
+  </form>
+ </dialog>
+</section>
